@@ -19,7 +19,10 @@ const KIND = {heading: "Heading", paragraph: "Paragraph", item: "List item", but
 let all = [], loaded = false, mine = store.get("zc_mine", []), doc = null, frame = null, pending = null, selState = null;
 const cur = () => { const slug = location.hash.slice(1).split(":")[0]; return D.pages.find(x => x.slug === slug) || D.pages[0]; };
 const key = () => cur().slug;
-const pageComments = () => all.filter(c => c.page === key() && !c.deleted).sort((a, b) => String(a.time).localeCompare(String(b.time)));
+/* 7 Dec 2026 (Eki, Tina): comments made on the E-V2 copy (up to 5 Dec) are shown under E-V2 by comments-ev2.js with our
+   replies; this box shows only comments on the E-V3 copy (live on the review page since 6 Dec 2026). */
+const EV3_FROM = "2026-12-06T00:00:00Z";
+const pageComments = () => all.filter(c => c.page === key() && !c.deleted && String(c.time) >= EV3_FROM).sort((a, b) => String(a.time).localeCompare(String(b.time)));
 
 /* ---------- what can be commented on ---------- */
 const BLOCK = "h1,h2,h3,h4,h5,h6,p,li,label,td,th,.qh,.r,a.btn,button,.mt";
@@ -59,7 +62,7 @@ function attach() {
   }, 250);
 }
 function tabCounts() {
-  document.querySelectorAll(".tab").forEach(b => { const n = all.filter(c => c.page === b.dataset.s && !c.deleted).length;
+  document.querySelectorAll(".tab").forEach(b => { const n = all.filter(c => c.page === b.dataset.s && !c.deleted && String(c.time) >= EV3_FROM).length;
     if (n && !b.querySelector(".zc-cnt")) b.insertAdjacentHTML("beforeend", `<span class="zc-cnt">${n}</span>`); });
 }
 function prepare(d) {
