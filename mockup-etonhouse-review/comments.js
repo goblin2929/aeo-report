@@ -169,7 +169,10 @@ function paint() {
   doc.querySelectorAll("mark.zc-w").forEach(m => m.replaceWith(...m.childNodes));
   const w = doc.defaultView, placed = [];
   pageComments().forEach((c, i) => {
-    const el = findEl(c); if (!el) return;
+    const el = findEl(c);
+    const li = document.querySelector(`#zcList .zc-c[data-id="${c.id}"]`);
+    if (li && !el && c.kind !== "page" && !li.querySelector(".zc-gone")) li.insertAdjacentHTML("beforeend", `<div class="zc-gone" style="margin-top:6px;font-size:13px;color:#757575;font-style:italic">This text has changed since your comment, so its number is not shown on the page. Your comment is saved.</div>`);
+    if (!el) return;
     const tgt = (c.words && markWords(el, c.words)) || el;
     const bgPhoto = c.kind === "image" && el.tagName !== "IMG" && textOf(el);
     if (!c.words && !bgPhoto) el.classList.add("zc-mark");
