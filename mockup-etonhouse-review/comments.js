@@ -1,5 +1,5 @@
-/* Comments on the E-V3 phone of the copy review page (E-V2 from 27 Nov 2026; moved to E-V3 on 7 Dec 2026, Eki and Tina).
-   Click a heading, line, paragraph, button or photo in the E-V3 phone, or select a few words, type and press Send.
+/* Comments on the E-V4 phone of the copy review page (E-V2 from 27 Nov 2026; E-V3 from 7 Dec; E-V4 from 8 Dec 2026, Eki and Tina).
+   Click a heading, line, paragraph, button or photo in the E-V4 phone, or select a few words, type and press Send.
    Comments go to the internal Sheet through the Apps Script web app; status and our reply show under the phone. */
 (() => {
 const ENDPOINT = "https://script.google.com/macros/s/AKfycbyUD6fjod-ttHIcy5NP9UYS9CqeaY0a0RuLybS687jQiVN_VZPp8jCcYqIG-7xTW9iX/exec";
@@ -20,8 +20,8 @@ let all = [], loaded = false, mine = store.get("zc_mine", []), doc = null, frame
 const cur = () => { const slug = location.hash.slice(1).split(":")[0]; return D.pages.find(x => x.slug === slug) || D.pages[0]; };
 const key = () => cur().slug;
 /* 7 Dec 2026 (Eki, Tina): comments made on the E-V2 copy (up to 5 Dec) are shown under E-V2 by comments-ev2.js with our
-   replies; this box shows only comments on the E-V3 copy (live on the review page since 6 Dec 2026). */
-const EV3_FROM = "2026-12-06T00:00:00Z";
+   replies; this box shows only comments on the E-V4 copy (from the E-V4 launch, 8 Dec 2026). */
+const EV3_FROM = "2026-12-08T00:00:00Z";  // since 8 Dec: the E-V4 launch time (comments before it show read only under E-V2 and E-V3, comments-ev2.js)
 const pageComments = () => all.filter(c => c.page === key() && !c.deleted && String(c.time) >= EV3_FROM).sort((a, b) => String(a.time).localeCompare(String(b.time)));
 
 /* ---------- what can be commented on ---------- */
@@ -44,14 +44,14 @@ const imgUrl = el => { const raw = el.tagName === "IMG" ? el.getAttribute("src")
 const textOf = el => (el.innerText || el.textContent).replace(/\s+/g, " ").replace(/^[−+]\s+/, "").trim();
 const snip = el => kindOf(el) === "image" ? "photo:" + imgUrl(el).split("/").pop() : textOf(el).slice(0, 160);
 
-/* ---------- the E-V3 phone ---------- */
+/* ---------- the E-V4 phone ---------- */
 function attach() {
-  const col = document.getElementById("col-EV3");
+  const col = document.getElementById("col-EV4");
   tabCounts();
   doc = null; frame = null; closeComposer(true); hideSel();
   if (!col) return;
-  if (!document.getElementById("zcHint")) $("#cols").insertAdjacentHTML("beforebegin", `<p class="zc-hint" id="zcHint"><b>Your comments on E-V3:</b> click any heading, sentence, button or photo in the <b>E-V3 phone</b>, type your comment and press <b>Send</b>. To comment on a few words, select them first. Your comments show under the E-V3 phone.</p>`);
-  col.insertAdjacentHTML("beforeend", `<div class="zc-box"><h3 id="zcTitle">Comments on E-V3</h3><button class="zc-whole zc-top" id="zcWhole" type="button">Comment on the whole page</button><div class="zc-list" id="zcList"></div></div>`);
+  if (!document.getElementById("zcHint")) $("#cols").insertAdjacentHTML("beforebegin", `<p class="zc-hint" id="zcHint"><b>Your comments on E-V4:</b> click any heading, sentence, button or photo in the <b>E-V4 phone</b>, type your comment and press <b>Send</b>. To comment on a few words, select them first. Your comments show under the E-V4 phone.</p>`);
+  col.insertAdjacentHTML("beforeend", `<div class="zc-box"><h3 id="zcTitle">Comments on E-V4</h3><button class="zc-whole zc-top" id="zcWhole" type="button">Comment on the whole page</button><div class="zc-list" id="zcList"></div></div>`);
   $("#zcWhole").onclick = () => openComposer(null, null);
   frame = col.querySelector("iframe");
   list();
@@ -107,7 +107,7 @@ const unsent = () => !$("#zcCmp").hidden && $("#zcText").value.trim();
 function openComposer(el, words) {
   const kind = words ? "words" : el ? kindOf(el) : "page";
   pending = {el, kind, words};
-  $("#zcWhat").textContent = "Comment on E-V3: " + KIND[kind];
+  $("#zcWhat").textContent = "Comment on E-V4: " + KIND[kind];
   const q = $("#zcQuote");
   if (kind === "image") q.innerHTML = `<img src="${esc(imgUrl(el))}" alt="The photo you clicked">`;
   else if (kind === "page") q.textContent = cur().title + " page";
@@ -140,7 +140,7 @@ $("#zcSend").onclick = async () => {
   store.set("zc_name", name);
   const {el, kind, words} = pending, els = el && doc ? allEls() : [];
   const c = {id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), page: key(),
-    pageTitle: cur().title + " (E-V3)", kind, label: KIND[kind], tag: el ? el.tagName : "", idx: el ? els.indexOf(el) : -1,
+    pageTitle: cur().title + " (E-V4)", kind, label: KIND[kind], tag: el ? el.tagName : "", idx: el ? els.indexOf(el) : -1,
     snip: el ? snip(el) : "", words: words || "", image: kind === "image" ? imgUrl(el) : "",
     text, name, time: new Date().toISOString(), status: "Open", reply: ""};
   const b = $("#zcSend"); b.disabled = true; b.textContent = "Sending...";
@@ -189,14 +189,14 @@ function paint() {
 function list() {
   const box = $("#zcList"); if (!box) return;
   const cs = pageComments();
-  $("#zcTitle").textContent = loaded ? `Comments on E-V3 (${cs.length})` : "Loading comments...";
+  $("#zcTitle").textContent = loaded ? `Comments on E-V4 (${cs.length})` : "Loading comments...";
   box.innerHTML = cs.length ? cs.map((c, i) => `<div class="zc-c" data-id="${c.id}">
     <div class="h"><span class="zc-num">${i + 1}</span><span>${esc(c.label)} · ${esc(c.name)} · ${new Date(c.time).toLocaleDateString("en-SG", {day: "numeric", month: "short"})}</span>
     ${mine.includes(c.id) && (c.status || "Open") === "Open" ? `<button class="del" data-del="${c.id}" type="button">Delete</button>` : ""}</div>
     ${c.kind === "page" ? "" : c.kind === "image" ? `<img class="thumb" src="${esc(c.image)}" alt="The photo this comment is about">` : `<div class="q">${esc(c.words || c.snip)}</div>`}
     <div class="t">${esc(c.text)}</div>
     ${c.status && c.status !== "Open" ? `<div class="st"><b>${esc(c.status)}</b>${c.reply ? ": " + esc(c.reply) : ""}</div>` : ""}</div>`).join("")
-    : loaded ? `<p class="zc-empty">No comments yet. Click anything in the E-V3 phone to add one.</p>` : "";
+    : loaded ? `<p class="zc-empty">No comments yet. Click anything in the E-V4 phone to add one.</p>` : "";
   box.querySelectorAll(".zc-c").forEach(x => x.onclick = e => { if (!e.target.closest("[data-del]")) focusComment(x.dataset.id); });
   box.querySelectorAll("[data-del]").forEach(x => x.onclick = async () => {
     if (!confirm("Delete this comment?")) return;

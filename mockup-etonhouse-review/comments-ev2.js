@@ -1,12 +1,19 @@
-/* Zi En's comments on the E-V2 copy (27 Nov to 5 Dec 2026), read only, under the E-V2 phone (Eki and Tina, 7 Dec 2026).
-   Each shows what she asked and our reply, which says what changed in E-V3. New comments go on the E-V3 phone (comments.js). */
+/* Read only comments under the older versions (Eki and Tina, 7 Dec 2026; E-V3 added 8 Dec 2026):
+   E-V2 column = comments on the E-V2 copy (27 Nov to 5 Dec), E-V3 column = comments on the E-V3 copy (6 Dec to the E-V4
+   launch). Each shows what she asked and our reply on what changed in the next version. New comments go on the E-V4 phone
+   (comments.js). */
 (() => {
 const ENDPOINT = "https://script.google.com/macros/s/AKfycbyUD6fjod-ttHIcy5NP9UYS9CqeaY0a0RuLybS687jQiVN_VZPp8jCcYqIG-7xTW9iX/exec";
-const EV3_FROM = "2026-12-06T00:00:00Z";
+const EV3_FROM = "2026-12-06T00:00:00Z", EV4_FROM = "2026-12-08T00:00:00Z";  // EV4_FROM = E-V4 launch on the review page
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 let all = [], loaded = false, failed = false;
 const slug = () => { const s = location.hash.slice(1).split(":")[0]; return (D.pages.find(x => x.slug === s) || D.pages[0]).slug; };
-const mine = () => all.filter(c => c.page === slug() && !c.deleted && String(c.time) < EV3_FROM).sort((a, b) => String(a.time).localeCompare(String(b.time)));
+const COLS = [["EV2", "", EV3_FROM, "E-V2", "E-V3"], ["EV3", EV3_FROM, EV4_FROM, "E-V3", "E-V4"]];
+const mine = (a, b) => all.filter(c => c.page === slug() && !c.deleted && String(c.time) >= a && String(c.time) < b).sort((x, y) => String(x.time).localeCompare(String(y.time)));
+/* 8 Dec 2026 (round 3): a reply reads as a sentence: "Done." alone, "Done. Same card updated on ...", never "Done:" with nothing after it. */
+const stLine = c => { const st = c.status || "Open", r = String(c.reply || "").trim(); if (!r) return `<b>${esc(st)}</b>`;
+  const m = r.match(new RegExp("^" + st + "([.,:]?)\\s*(.*)$", "i")), rest = (m ? m[2] : r).replace(/:\s*done\.?$/i, "."), sep = m && m[1] === "," ? "," : ".";
+  return `<b>${esc(st)}${rest ? sep : "."}</b>${rest ? " " + esc(rest) : ""}`; };
 const textOf = el => (el.innerText || el.textContent).replace(/\s+/g, " ").replace(/^[−+]\s+/, "").trim();
 const imgName = el => { const raw = el.tagName === "IMG" ? el.getAttribute("src") : ((el.style.backgroundImage || "").match(/url\(["']?([^"')]+)/) || [])[1] || ""; return raw.split("/").pop(); };
 function findEl(doc, c) {
@@ -29,16 +36,17 @@ function paint(frame, cs) {
     while (placed.some(([px, py]) => Math.abs(px - x) < 28 && Math.abs(py - y) < 24)) x += 28;
     placed.push([x, y]); b.style.left = x + "px"; b.style.top = y + "px"; doc.body.appendChild(b); });
 }
-function show() {
-  const col = document.getElementById("col-EV2"); if (!col) return;
-  const frame = col.querySelector("iframe"), cs = mine();
+function show() { COLS.forEach(([id, from, to, v, nxt]) => showCol(id, from, to, v, nxt)); }
+function showCol(id, from, to, v, nxt) {
+  const col = document.getElementById("col-" + id); if (!col) return;
+  const frame = col.querySelector("iframe"), cs = mine(from, to);
   col.querySelectorAll(".zc2-box").forEach(x => x.remove());
-  col.insertAdjacentHTML("beforeend", `<div class="zc-box zc2-box"><h3>${loaded ? `Comments on E-V2 (${cs.length})` : failed ? "Could not load the comments. Please refresh the page." : "Loading comments..."}</h3>
-    <p class="zc-empty" style="margin:0 0 10px">What she asked on this version, and our reply on what changed in E-V3. To add a new comment, use the E-V3 phone.</p>
+  col.insertAdjacentHTML("beforeend", `<div class="zc-box zc2-box"><h3>${loaded ? `Comments on ${v} (${cs.length})` : failed ? "Could not load the comments. Please refresh the page." : "Loading comments..."}</h3>
+    <p class="zc-empty" style="margin:0 0 10px">What she asked on this version, and our reply on what changed in ${nxt}. To add a new comment, use the E-V4 phone.</p>
     <div class="zc-list">${cs.map((c, i) => `<div class="zc-c" data-id="${esc(c.id)}"><div class="h"><span class="zc-num">${i + 1}</span><span>${esc(c.label)} · ${esc(c.name)} · ${new Date(c.time).toLocaleDateString("en-SG", {day: "numeric", month: "short"})}</span></div>
       ${c.kind === "page" ? "" : c.kind === "image" ? `<img class="thumb" src="${esc(c.image)}" alt="The photo this comment is about">` : `<div class="q">${esc(c.words || c.snip)}</div>`}
       <div class="t">${esc(c.text)}</div>
-      <div class="st"><b>${esc(c.status || "Open")}</b>${c.reply ? ": " + esc(c.reply) : ""}</div></div>`).join("")}</div></div>`);
+      <div class="st">${stLine(c)}</div></div>`).join("")}</div></div>`);
   col.querySelectorAll(".zc2-box .zc-c").forEach(x => x.onclick = () => {
     col.querySelectorAll(".zc2-box .zc-c").forEach(y => y.classList.toggle("on", y === x));
     const c = cs.find(k => k.id === x.dataset.id), doc = frame && frame.contentDocument, el = c && doc && findEl(doc, c); if (!el) return;
@@ -52,6 +60,9 @@ function show() {
 const prev = window.render;
 window.render = h => { prev(h); show(); };
 show();
-fetch(ENDPOINT + "?action=list&t=" + Date.now()).then(r => r.json()).then(j => { all = j.comments || []; loaded = true; })
+Promise.all([fetch(ENDPOINT + "?action=list&t=" + Date.now()).then(r => r.json()),
+  fetch("replies-ev3-7-dec.json?t=" + Date.now()).then(r => r.ok ? r.json() : {replies: {}}).catch(() => ({replies: {}}))])
+  .then(([j, rp]) => { all = (j.comments || []).map(c => { const x = (rp.replies || {})[c.id];  // 8 Dec: our E-V4 replies until they are in the Sheet
+    return x && (!c.reply || (c.status || "Open") === "Open") ? Object.assign({}, c, {status: x.status, reply: x.reply}) : c; }); loaded = true; })
   .catch(() => { failed = true; }).finally(show);
 })();
