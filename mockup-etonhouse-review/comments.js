@@ -50,7 +50,7 @@ function attach() {
   tabCounts();
   doc = null; frame = null; closeComposer(true); hideSel();
   if (!col) return;
-  if (!document.getElementById("zcHint")) $("#cols").insertAdjacentHTML("beforebegin", `<p class="zc-hint" id="zcHint"><b>Your comments on E-V4:</b> click any heading, sentence, button or photo in the <b>E-V4 phone</b>, type your comment and press <b>Send</b>. To comment on a few words, select them first. Your comments show under the E-V4 phone.</p>`);
+  if (!document.getElementById("zcHint")) $("#cols").insertAdjacentHTML("beforebegin", `<p class="zc-hint" id="zcHint"><b>Your comments on E-V4:</b> click any heading, sentence, button or photo in the <b>E-V4 phone</b>, type your comment and press <b>Send</b>. To comment on a few words, select them first. Tabs and switches work as normal; to comment on one, select its words. Your comments show under the E-V4 phone.</p>`);
   col.insertAdjacentHTML("beforeend", `<div class="zc-box"><h3 id="zcTitle">Comments on E-V4</h3><button class="zc-whole zc-top" id="zcWhole" type="button">Comment on the whole page</button><div class="zc-list" id="zcList"></div></div>`);
   $("#zcWhole").onclick = () => openComposer(null, null);
   frame = col.querySelector("iframe");
@@ -80,10 +80,10 @@ function prepare(d) {
   d.querySelectorAll(".q").forEach(q => q.classList.add("open"));
   let hov = null;
   d.addEventListener("mouseover", e => { const el = pick(e.target); if (hov) hov.classList.remove("zc-hov"); hov = el;
-    if (el && !e.target.closest("[data-dd],[data-menu],[data-wsel]")) el.classList.add("zc-hov"); });
+    if (el && !e.target.closest("[data-dd],[data-menu],[data-wsel],[data-tab],[data-city],[data-day],[data-sel],[data-jump],.wk,.wabt,.wax,.wago,[data-wa]")) el.classList.add("zc-hov"); });
   d.addEventListener("click", e => {
     const b = e.target.closest(".zc-b"); if (b) { e.preventDefault(); e.stopImmediatePropagation(); viewComment(b.dataset.id); return; }
-    if (e.target.closest("[data-dd],[data-menu],[data-wsel]")) return;  // menus and the week switch keep working
+    if (e.target.closest("[data-dd],[data-menu],[data-wsel],[data-tab],[data-city],[data-day],[data-sel],[data-jump],.wk,.wabt,.wax,.wago,[data-wa]")) return;  // tabs, switches, city and day pickers, menus and WhatsApp keep working (Eki, 8 Dec 2026); select their words to comment on them
     e.preventDefault(); e.stopImmediatePropagation();
     const s = d.getSelection(); if (s && !s.isCollapsed && s.toString().trim()) return;
     const el = pick(e.target); if (el) openComposer(el, null);
