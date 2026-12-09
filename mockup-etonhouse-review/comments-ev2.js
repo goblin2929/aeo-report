@@ -4,11 +4,11 @@
    (comments.js). */
 (() => {
 const ENDPOINT = "https://script.google.com/macros/s/AKfycbyUD6fjod-ttHIcy5NP9UYS9CqeaY0a0RuLybS687jQiVN_VZPp8jCcYqIG-7xTW9iX/exec";
-const EV3_FROM = "2026-12-06T00:00:00Z", EV4_FROM = "2026-12-08T00:00:00Z";  // EV4_FROM = E-V4 launch on the review page
+const EV3_FROM = "2026-12-06T00:00:00Z", EV4_FROM = "2026-12-08T00:00:00Z", EV5_FROM = "2026-12-09T11:59:00Z";  // EV4_FROM = E-V4 launch on the review page
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 let all = [], loaded = false, failed = false;
 const slug = () => { const s = location.hash.slice(1).split(":")[0]; return (D.pages.find(x => x.slug === s) || D.pages[0]).slug; };
-const COLS = [["EV2", "", EV3_FROM, "E-V2", "E-V3"], ["EV3", EV3_FROM, EV4_FROM, "E-V3", "E-V4"]];
+const COLS = [["EV2", "", EV3_FROM, "E-V2", "E-V3"], ["EV3", EV3_FROM, EV4_FROM, "E-V3", "E-V4"], ["EV4", EV4_FROM, EV5_FROM, "E-V4", "E-V5"]];
 const mine = (a, b) => all.filter(c => c.page === slug() && !c.deleted && String(c.time) >= a && String(c.time) < b).sort((x, y) => String(x.time).localeCompare(String(y.time)));
 /* 8 Dec 2026 (round 3): a reply reads as a sentence: "Done." alone, "Done. Same card updated on ...", never "Done:" with nothing after it. */
 const stLine = c => { const st = c.status || "Open", r = String(c.reply || "").trim(); if (!r) return `<b>${esc(st)}</b>`;
