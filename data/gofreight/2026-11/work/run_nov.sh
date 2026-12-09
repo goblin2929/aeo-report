@@ -1,4 +1,4 @@
-set -e
+set -eo pipefail
 W=/Users/ekiriandra/seo-projects/aeo-report/data/gofreight/2026-11/work
 cd $W
 python3 make_writer_nov.py
