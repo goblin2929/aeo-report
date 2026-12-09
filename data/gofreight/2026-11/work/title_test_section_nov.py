@@ -40,20 +40,12 @@ tt_html=f"""
       {tt_ip}
     </tbody></table>
     <p class="note">Queries Search Console lists for each page (anonymised queries are not included), per day so the 14 day and 6 day windows compare. Position is weighted by impressions; a higher number = lower on the page.</p>
-    <div class="two-col" style="margin-top:10px;align-items:start;">
+    <div style="margin-top:10px;">
       <div class="takeaway-box win" style="margin-top:0;"><b>Traction: more impressions, and Google picks up the new title wording.</b>
         <ul>
           <li><b>Queries that use the new title wording grew from {f(_twt['impr_day_before'])} to {f(_twt['impr_day_after'])} impressions a day ({_pc(_twt['impr_day_before'],_twt['impr_day_after']):+.0f}%).</b> FCA queries with “2020” {_fca['impr_day_before']:.0f} to {_fca['impr_day_after']:.0f} a day, position {_fca['pos_before']:.1f} → {_fca['pos_after']:.1f}; “who pays” and “risk” queries on FOB shipping point vs destination {_fsp['impr_day_before']:.0f} to {_fsp['impr_day_after']:.0f} a day, position {_fsp['pos_before']:.1f} → {_fsp['pos_after']:.1f}; CFR “2020” queries position {_cfr['pos_before']:.1f} → {_cfr['pos_after']:.1f}; FOB guide “free on board” and “2020” queries {_fob['impr_day_before']:.0f} to {_fob['impr_day_after']:.0f} a day.</li>
           <li><b>New reach:</b> Google started showing the 20 pages for {f(_ta['new_queries'])} queries they did not appear for before, {f(_ta['new_impr_day'])} impressions a day.</li>
           <li><b>Existing queries held:</b> impressions on the queries the pages already had grew {_pc(_ta['same_impr_day_before'],_ta['same_impr_day_after']):+.0f}% ({_pc(_tu['same_impr_day_before'],_tu['same_impr_day_after']):+.0f}% in the US). {_n_iup} of the 20 pages gained impressions.</li>
-        </ul>
-      </div>
-      <div class="takeaway-box" style="margin-top:0;"><b>Clicks and position: not moving yet.</b>
-        <ul>
-          <li>Clicks on the 20 pages were flat: {_at['before6']['c']:.1f} a day on the same weekdays before (17 to 22 Nov) and {_at['after']['c']:.1f} after, in line with the whole site.</li>
-          <li>The average position is lower ({_ta['same_pos_before']:.1f} → {_ta['same_pos_after']:.1f} on the same queries) while results are still moving after the core update, and the new queries enter low (around position {_ta['new_pos']:.0f}), which pulls the page average down. New queries usually climb only once Google has tested the page for them.</li>
-          <li>Early click gains on {_n_up} pages, led by <a href="https://gofreight.com/glossary/its-terminal-tracking" target="_blank">ITS terminal tracking</a> (4.1 to 7.0 a day), <a href="https://gofreight.com/blog/customs-clearance-timeline" target="_blank">customs clearance timeline</a> (1.0 to 2.3) and <a href="https://gofreight.com/blog/general/what-is-freight-forwarding-and-how-does-it-work.html" target="_blank">what is freight forwarding</a> (0.6 to 1.7); still lower on {_n_dn}, led by <a href="https://gofreight.com/blog/education/buyer-pays-freight-costs-unraveling-fca-incoterms" target="_blank">FCA Incoterms</a> (4.9 to 2.8) and <a href="https://gofreight.com/glossary/what-is-incoterms" target="_blank">what is Incoterms</a> (8.3 to 5.7).</li>
-          <li><b>Safety check:</b> the what is Incoterms page keeps “incoterms 2026” inside the US top 5 ({_qb['p']:.1f} before, {_qa['p']:.1f} after), so its title stays.</li>
         </ul>
       </div>
     </div>
