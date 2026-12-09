@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GoFreight AEO November 2026</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root { --teal:#017d8e; --teal-d:#0e7490; --slate-9:#0f172a; --slate-7:#334155; --slate-5:#64748b; --slate-3:#cbd5e1; --slate-1:#f1f5f9; --green:#16a34a; --amber:#d97706; --red:#dc2626; }
+  * { box-sizing:border-box; }
+  body { font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',system-ui,sans-serif; background:#fff; color:var(--slate-9); margin:0; padding:28px 36px; font-size:13.5px; line-height:1.45; }
+  .page { width:1280px; margin:0 auto; }
+  html { min-width:1320px; }
+  header { border-bottom:2px solid var(--teal); padding-bottom:12px; margin-bottom:18px; display:flex; justify-content:space-between; align-items:flex-end; }
+  header h1 { font-size:22px; margin:0; color:var(--slate-9); letter-spacing:-0.01em; }
+  header .meta { font-size:12px; color:var(--slate-5); text-align:right; }
+  header .meta strong { color:var(--slate-7); }
+  .hook { background:linear-gradient(90deg,#ecfeff 0%,#f0fdfa 100%); border-left:4px solid var(--teal); padding:12px 16px; border-radius:4px; margin-bottom:18px; font-size:14px; }
+  .hook strong { color:var(--teal-d); }
+  .kpi-row { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:16px; }
+  .kpi { border:1px solid var(--slate-3); border-radius:6px; padding:10px 14px; background:#fff; }
+  .kpi .label { font-size:11px; color:var(--slate-5); text-transform:uppercase; letter-spacing:0.04em; }
+  .kpi .val { font-size:20px; font-weight:700; color:var(--slate-9); margin-top:2px; }
+  .kpi .delta { font-size:12px; margin-top:2px; }
+  .delta.up { color:var(--green); } .delta.down { color:var(--red); } .delta.flat { color:var(--amber); }
+  .chart-row { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:22px; }
+  .chart-card { border:1px solid var(--slate-3); border-radius:6px; padding:12px 14px 10px; background:#fff; }
+  .chart-card h3 { font-size:13px; margin:0 0 2px; color:var(--slate-9); }
+  .chart-card .sub { font-size:11px; color:var(--slate-5); margin-bottom:8px; }
+  .chart-canvas-wrap { height:200px; position:relative; }
+  .chart-card .takeaway { margin-top:8px; font-size:11.5px; color:var(--slate-7); background:var(--slate-1); padding:6px 8px; border-radius:4px; }
+  .chart-card .takeaway b { color:var(--slate-9); }
+  section { margin-bottom:22px; }
+  section h2 { font-size:13px; margin:0 0 8px; color:var(--teal-d); text-transform:uppercase; letter-spacing:0.06em; border-bottom:1px solid var(--slate-3); padding-bottom:4px; }
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+  table.t { width:100%; border-collapse:collapse; font-size:12px; background:#fff; }
+  table.t th { text-align:left; font-size:10.5px; text-transform:uppercase; letter-spacing:0.04em; color:var(--slate-5); border-bottom:1.5px solid var(--slate-3); padding:5px 8px; font-weight:600; }
+  table.t th.num, table.t td.num { text-align:right; font-variant-numeric:tabular-nums; }
+  table.t th.aeo, table.t td.aeo { background:#ecfeff; }
+  table.t th.aeo { color:var(--teal-d); }
+  table.t td { padding:5px 8px; border-bottom:1px solid var(--slate-1); color:var(--slate-7); }
+  table.t td:first-child { color:var(--slate-9); }
+  table.t tr.subtotal td { background:var(--slate-1); font-weight:700; color:var(--slate-9); border-top:1.5px solid var(--slate-3); }
+  table.t a { color:var(--teal-d); text-decoration:none; }
+  table.t a:hover { text-decoration:underline; }
+  .up { color:var(--green); } .down { color:var(--red); }
+  .win-row td { background:#f0fdf4; }
+  .note { font-size:11px; color:var(--slate-5); margin-top:6px; }
+  .takeaway-box { margin-top:8px; font-size:11.5px; color:var(--slate-7); background:var(--slate-1); padding:8px 10px; border-radius:4px; }
+  .takeaway-box b { color:var(--slate-9); }
+  .takeaway-box.win { background:#f0fdf4; border-left:3px solid var(--green); }
+  .takeaway-box.watch { background:#fffbeb; border-left:3px solid var(--amber); }
+  .takeaway-box ul { margin:4px 0 0; padding-left:18px; } .takeaway-box li { margin-bottom:3px; }
+  .focus-status { font-weight:700; font-size:11px; } .focus-status.done { color:var(--green); } .focus-status.progress { color:var(--amber); }
+  .prio-list { margin:0; padding-left:20px; } .prio-list li { margin-bottom:6px; font-size:12.5px; } .prio-list li b { color:var(--teal-d); }
+  .tag { display:inline-block; font-size:9.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; padding:1px 6px; border-radius:8px; margin-left:6px; vertical-align:middle; }
+  .tag.aeo { background:#ecfeff; color:var(--teal-d); border:1px solid #a5f3fc; }
+  .tag.content { background:#f0fdf4; color:var(--green); border:1px solid #bbf7d0; }
+  .tag.technical { background:#fffbeb; color:var(--amber); border:1px solid #fde68a; }
+  .tag.product { background:#eef2ff; color:#4338ca; border:1px solid #c7d2fe; }
+  footer { margin-top:16px; font-size:10.5px; color:var(--slate-5); text-align:center; border-top:1px solid var(--slate-3); padding-top:6px; }
+  @media print { body { padding:16px 20px; font-size:11.5px; } .chart-canvas-wrap { height:160px; } header h1 { font-size:18px; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <h1>AEO Monthly Report: November 2026</h1>
+      <div style="font-size:11px; color:var(--slate-5); margin-top:2px;">November vs October 2026 monthly review · GoFreight ↔ Novastacks</div>
+    </div>
+    <div class="meta">
+      <div><strong>December 9, 2026</strong></div>
+      <div>Monthly tables: Nov 1 to 30 vs Oct 1 to 31 · Weekly trends: Jan 5 to Nov 23 (last full week)</div>
+      <div>GSC filtered to gofreight.com (support / api / archive subdomains excluded)</div>
+    </div>
+  </header>
+
+  <div class="hook">
+    <strong>Headline:</strong> November clicks fell <strong>-19.9% to 6,595</strong>, and the cause is <strong>Google's November 2026 core update</strong> (rolled out 10 to 24 November). Before the update November was running ahead of October: <strong>319 clicks a day from 1 to 9 November</strong> against 266 a day in October. During the rollout clicks fell to <strong>196 a day</strong>, and to 141 a day in the last week of the month, which was also the US Thanksgiving week. The loss sits in <strong>shipper education pages</strong> (Incoterms, customs and shipping basics), where Google now favours carriers such as DHL and FedEx, reference sites, and the rule owners (ICC for Incoterms, CBP for customs) in its AI answers, and in the <strong>US market (-25.3%)</strong>. Pages written for forwarders and the product and solution pages held up best. AI traffic moved the other way: <strong>AI referred sessions rose +13.0% to 661, the highest month of 2026</strong>, with ChatGPT at 523 sessions, its best month, and the pricing page now a ChatGPT landing page (5 to 44 sessions). Non brand AI visibility rose again, from <strong>37.7% to 41.1%</strong>, a new high. Impressions inside Google's generative AI features fell -20.3% (543,010 to 432,978), mostly on the same Incoterm and customs pages. All 30 November items are live, and a 20 page title test started on 30 November: in its first six days impressions for the new title wording rose 73% and the 20 pages appeared for 1,831 new queries, while clicks have not moved yet.
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi"><div class="label">Total Clicks · November</div><div class="val">6,595</div>
+      <div class="delta down">-1,640 (-19.9%) vs October</div>
+      <div class="delta" style="color:var(--slate-7);">per day: 319 (1 to 9 Nov) · 196 (10 to 23 Nov) · 141 (24 to 30 Nov)</div></div>
+    <div class="kpi"><div class="label">Non Brand Clicks · November</div><div class="val">5,798</div>
+      <div class="delta down">-1,447 (-20.0%) MoM · 87.9% of clicks</div></div>
+    <div class="kpi"><div class="label">AI Sessions · November (GA4)</div><div class="val">661</div>
+      <div class="delta up">+13.0% vs October 585 · ChatGPT 391 to 523</div>
+      <div class="delta up" style="font-weight:600;">highest month of 2026</div></div>
+    <div class="kpi"><div class="label">AI Visibility · November (WorkDuo)</div><div class="val">41.1%</div>
+      <div class="delta up">+3.4 pts vs October · citations +4.3% (10,165 to 10,602)</div></div>
+  </div>
+
+  <div class="chart-row">
+    <div class="chart-card">
+      <h3>① Total Clicks vs Non Brand Clicks (Weekly)</h3>
+      <div class="sub">GSC gofreight.com, date dimension · non brand = total minus brand regex queries</div>
+      <div class="chart-canvas-wrap"><canvas id="chart1"></canvas></div>
+      <div class="takeaway"><b>Read:</b> Weekly clicks reached <b>2,200 in the week of Nov 2</b>, the best week of 2026, then fell for three weeks as the core update rolled out: 1,753 (week of Nov 9), 1,204 (Nov 16) and <b>972 in the week of Nov 23</b>, which was also the US Thanksgiving week. Non brand clicks were <b>5,798 (-20.0% MoM)</b>, 87.9% of all clicks. Impressions fell -12.2% and the average position moved from 8.2 to 10.4.</div>
+    </div>
+    <div class="chart-card">
+      <h3>② AEO Visibility · Non Brand by Engine (Weekly)</h3>
+      <div class="sub">WorkDuo · 28 non brand questions across the buying journey; share of answers that name GoFreight, per engine</div>
+      <div class="chart-canvas-wrap"><canvas id="chart2"></canvas></div>
+      <div class="takeaway"><b>Read:</b> Non brand visibility reached <b>41.1% for November</b> (from 37.7% in October), the highest month in the series. <b>ChatGPT rose in each of the last three weeks of November, to 48.5% in the week of Nov 23</b>; Perplexity held between 42.9% and 44.4%, and Google AI Overview rose to 42.1% in the last week. The tracked questions are mostly about choosing freight software, a different set of searches from the education pages that lost Google traffic.</div>
+    </div>
+    <div class="chart-card">
+      <h3>③ AI Traffic Sessions (Weekly · GA4)</h3>
+      <div class="sub">GA4 property 373075091, sessionSource matching AI platforms (chatgpt, perplexity, gemini, claude, copilot)</div>
+      <div class="chart-canvas-wrap"><canvas id="chart3"></canvas></div>
+      <div class="takeaway"><b>Read:</b> AI sessions were <b>661 in November (+13.0%)</b>, the highest month of 2026 (September 651, October 585). ChatGPT recovered after October's tracking gap and reached <b>523 sessions</b>, its best month; Gemini eased 134 to 115. The core update cut Google clicks, but visits from AI assistants kept growing (see the deep dive below).</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <section>
+      <h2>November: What Was Done</h2>
+      <table class="t">
+        <thead><tr><th>#</th><th>Initiative</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td colspan="3" style="background:var(--slate-1);font-weight:700;color:var(--teal-d);">Related SEO and AEO topics</td></tr>
+          <tr><td class="num">1</td><td><b>November content batch: 30 of 30 live.</b> 13 solution and product pages updated (2 to 26 Nov); 14 blog and glossary pages on 12 Nov (13 refreshes and the new <a href="https://gofreight.com/blog/freight-booking-software" target="_blank">freight booking software</a> guide); the <a href="https://gofreight.com/blog/best-customs-brokerage-software" target="_blank">customs brokerage software</a> list on 27 Nov; the <a href="https://gofreight.com/glossary/air-waybill.html" target="_blank">air waybill</a> and AMS filing glossary pages on 30 Nov.</td><td><span class="focus-status done">DONE</span></td></tr>
+          <tr><td class="num">2</td><td><b>Refreshed the pages AI answers stopped citing</b> (November #17 to #23): logistics CRM, NVOCC software, customs brokerage software, transparent freight software pricing, TMS software guide, what is TMS and the customer portal guide. Each page now answers the AI Overview question it lost directly, with GoFreight named where it fits.</td><td><span class="focus-status done">DONE</span></td></tr>
+          <tr><td class="num">3</td><td><b>Core update analysis</b> (17, 23 and 30 Nov): which page types, markets and queries lost, and who replaced GoFreight in the US results. Summary in the core update section below.</td><td><span class="focus-status done">DONE</span></td></tr>
+          <tr><td class="num">4</td><td><b>20 page title test live (30 Nov).</b> Titles and headings on 20 of the pages hit hardest now use the wording searchers use (for example "Incoterms 2020", the edition ICC publishes, instead of "Incoterms 2026"), with accuracy fixes and FAQ markup on 12 pages. Early read in the title test section below; full read after 4 January.</td><td><span class="focus-status done">DONE</span></td></tr>
+          <tr><td class="num">5</td><td><b>2027 technology report</b>: GoFreight's platform data received (Kyle, 11 to 17 Nov), first full draft written on 23 Nov, follow up data questions sent.</td><td><span class="focus-status progress">IN PROGRESS</span></td></tr>
+          <tr><td class="num">6</td><td><b>Outreach to sources that name competitors but not GoFreight</b>: 10 priority domains selected, pages checked live, outreach emails written.</td><td><span class="focus-status progress">IN PROGRESS</span></td></tr>
+        </tbody>
+      </table>
+      <div class="takeaway-box" style="margin-top:10px;"><b>Effect visible in the data:</b> the <a href="https://gofreight.com/glossary/standard-carrier-alpha-code" target="_blank">SCAC code</a> glossary page, refreshed on 12 Nov, grew from 17 to 68 clicks; product and solution pages gained impressions (+30% and +41%) while their clicks stay small (100 to 91 including pricing); the pages refreshed for AI citations are read in the AEO section.</div>
+    </section>
+
+    <section>
+      <h2>December 2026: Next Action Items &amp; Priorities</h2>
+      <ol class="prio-list">
+        <li><b>[Content] Publish the 2027 technology report</b>: finish the draft with GoFreight's remaining answers; target publication in mid December 2026.<span class="tag content">Content</span><span class="tag aeo">AEO</span></li>
+        <li><b>[Content] December batch for forwarders and customs brokers</b>: 28 drafts delivered on 8 Dec (for example IEEPA tariff refunds, importer of record and CBP Form 5106, customs bonds, foreign trade zones, in bond shipments, CBP Form 7501, arrival notices, freight claims and rolled cargo), plus the Customs Management product page. These are problems a forwarder or broker handles for a customer, the kind of page the core update hurt least.<span class="tag content">Content</span><span class="tag aeo">AEO</span></li>
+        <li><b>[SEO] Read the title test</b>: impressions, clicks, position and CTR of the 20 test pages, 8 Dec to 4 Jan against 16 to 29 Nov (US and all countries), then roll out what worked to the other affected pages.<span class="tag content">Content</span></li>
+        <li><b>[AEO] Send the outreach emails</b> to the 10 priority domains.<span class="tag aeo">AEO</span></li>
+        <li><b>[Technical] Brand results page for "gofreight"</b>: if <code>id-stage.core.gofreight.co</code> is a GoFreight staging login, add a noindex tag or a login wall so it leaves Google; keep the LinkedIn and YouTube profiles current, as the AI Overview quotes them.<span class="tag technical">Technical</span></li>
+      </ol>
+      <div class="takeaway-box watch" style="margin-top:8px;"><b>Watch: brand search "gofreight" in the US.</b> US clicks on the exact query "gofreight" fell from <b>225 to 136</b>, and its monthly average position moved from <b>1.1 to 6.3</b>. The change starts on 13 November, on desktop only: on many days the average sits between 7 and 34, which pulls the month down even though most searches still show GoFreight first. Ahrefs' US capture of the results page (checked 9 Dec) still shows the GoFreight homepage first with five sitelinks, so this is not a lost top spot. What is new since 25 October is a Google AI Overview about GoFreight below the People also ask box, which cites gofreight.com next to LinkedIn, YouTube, a company data profile and a Google Play app from a different company called GoFreight, and a login page titled "Login | GoFreight" on <code>id-stage.core.gofreight.co</code>, now 6th and without a noindex tag. More of the page answers the brand search before the homepage link, which fits fewer clicks at the same rank.</div>
+    </section>
+  </div>
+
+  <section>
+    <h2>Query Segment Breakdown (November vs October)</h2>
+    <table class="t"><thead>
+      <tr><th>Segment</th><th class="num">October Clicks</th><th class="num">November Clicks</th><th class="num">Click Δ</th><th class="num">Δ %</th><th class="num">October Impr</th><th class="num">November Impr</th><th class="num">Impr Δ</th></tr>
+    </thead><tbody>
+      <tr><td>Exact "gofreight"</td><td class="num">835</td><td class="num">643</td><td class="num down">-192</td><td class="num down">-23.0%</td><td class="num">2,290</td><td class="num">3,520</td><td class="num up">+1,230</td></tr>
+<tr><td>Branded related</td><td class="num">155</td><td class="num">154</td><td class="num down">-1</td><td class="num down">-0.6%</td><td class="num">3,429</td><td class="num">3,985</td><td class="num up">+556</td></tr>
+<tr><td>Non branded</td><td class="num">7,245</td><td class="num">5,798</td><td class="num down">-1,447</td><td class="num down">-20.0%</td><td class="num">1,785,089</td><td class="num">1,564,484</td><td class="num down">-220,605</td></tr>
+<tr class="subtotal"><td>TOTAL</td><td class="num">8,235</td><td class="num">6,595</td><td class="num down">-1,640</td><td class="num down">-19.9%</td><td class="num">1,790,808</td><td class="num">1,571,989</td><td class="num down">-218,819</td></tr>
+    </tbody></table>
+    <div class="takeaway-box"><b>Read:</b> Non branded clicks fell <b>-20.0% (-1,447)</b>, in line with the core update losses on education pages. Branded clicks fell -19.5% (990 to 797), mostly brand searches from the US (452 to 303; see the watch box above). Impressions fell -12.2% and the average position moved from 8.2 to 10.4. Non branded is still <b>87.9% of all clicks</b>. Brand rows are measured on the full property (query dimension); non brand is derived as total minus brand.</div>
+  </section>
+
+  <section>
+    <h2>November 2026 Core Update: What Lost and What Held</h2>
+    <div class="two-col" style="align-items:start;">
+      <div>
+        <table class="t"><thead>
+          <tr><th>Page type (blog and glossary)</th><th class="num">Pages</th><th class="num">Clicks before</th><th class="num">Clicks after</th><th class="num">Δ %</th></tr>
+        </thead><tbody>
+          <tr><td>Shipping basics (container sizes, transit times, delays, tracking)</td><td class="num">14</td><td class="num">324</td><td class="num">74</td><td class="num down">-77%</td></tr>
+          <tr><td>Customs and trade compliance guides</td><td class="num">15</td><td class="num">490</td><td class="num">126</td><td class="num down">-74%</td></tr>
+          <tr><td>Incoterms guides (FCA, FOB, EXW, DDU)</td><td class="num">5</td><td class="num">525</td><td class="num">170</td><td class="num down">-68%</td></tr>
+          <tr><td>Incoterms glossary pages</td><td class="num">4</td><td class="num">332</td><td class="num">156</td><td class="num down">-53%</td></tr>
+          <tr><td>Terminal tracking glossary pages</td><td class="num">6</td><td class="num">335</td><td class="num">168</td><td class="num down">-50%</td></tr>
+          <tr><td>Software lists and comparisons</td><td class="num">18</td><td class="num">138</td><td class="num">76</td><td class="num down">-45%</td></tr>
+          <tr><td>Market news, routes and rankings</td><td class="num">13</td><td class="num">337</td><td class="num">230</td><td class="num down">-32%</td></tr>
+          <tr><td>Forwarder business and operations</td><td class="num">21</td><td class="num">300</td><td class="num">220</td><td class="num down">-27%</td></tr>
+          <tr><td>Shipping terms glossary (SCAC, B/L, AWB, demurrage); without the refreshed SCAC page 118 to 110</td><td class="num">12</td><td class="num">126</td><td class="num">172</td><td class="num up">+37%</td></tr>
+        </tbody></table>
+        <p class="note">Before = 19 Oct to 1 Nov (14 days); after = 16 to 22 Nov (7 days, doubled to compare like for like), the last week of the rollout. Pages with at least 4 clicks before. The US Thanksgiving days (26 to 29 Nov) are left out.</p>
+      </div>
+      <div>
+        <div class="takeaway-box" style="margin-top:0;"><b>What the update changed:</b>
+          <ul>
+            <li><b>Shipper and importer education lost most</b> (64 pages, 2,243 to 940 clicks, -58%), while pages for forwarders lost less (40 pages, 445 to 306, -31%). Product, solution and company pages grew 68 to 82 (+21%).</li>
+            <li><b>The US was hit hardest</b>: US clicks fell -25.3% for the month (3,024 to 2,258) against -16.8% in the rest of the world (5,215 to 4,341).</li>
+            <li><b>Who replaced GoFreight in the US results:</b> for "fca incoterms", "exw meaning" and "how long does customs clearance take" GoFreight dropped out of the US top 10 and out of the AI Overview. DHL and FedEx entered on "fca incoterms", Investopedia on "exw meaning" and short answer sites on the customs question, and the AI Overviews now cite the rule owners (ICC Academy for Incoterms, CBP for customs).</li>
+            <li><b>Refreshed and untouched pages fell alike</b> (both -63% on the blog), so the update judged the topic and the site, not the recent edits. New pages we wrote for forwarders fell only 15%.</li>
+          </ul>
+        </div>
+        <div class="takeaway-box win"><b>What we are doing about it:</b> the 20 page title test aligns titles with the wording searchers use, and the December batch moves new content to forwarder and customs broker problems, where GoFreight is the natural source.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Title Test (20 pages, live 30 November): Impressions Are Moving First</h2>
+    <p class="note" style="margin-bottom:8px;">On 30 November we changed the titles, headings and openings of 20 pages hit by the core update (10 blog posts, 10 glossary pages) to the wording searchers use, and fixed facts and FAQ markup on the same pages. Search Console data is available up to 6 December, so this early read covers the first six full days after the change (1 to 6 December) against 16 to 29 November. The full read runs from 8 December to 4 January, while Google recrawls the pages and settles the new titles.</p>
+    <table class="t"><thead>
+      <tr><th>Test pages</th><th class="num">Queries in both periods</th><th class="num">Impr/day · 16 to 29 Nov</th><th class="num">Impr/day · 1 to 6 Dec</th><th class="num">Δ</th><th class="num">Avg position, same queries</th><th class="num">New queries in Dec</th><th class="num">New queries impr/day</th><th class="num">New queries avg position</th></tr>
+    </thead><tbody>
+      <tr><td>20 test pages, all countries</td><td class="num">2,471</td><td class="num">4,378</td><td class="num">4,498</td><td class="num up">+3%</td><td class="num">10.2 → 11.2</td><td class="num">1,831</td><td class="num">790</td><td class="num">25.2</td></tr>
+<tr><td>20 test pages, US</td><td class="num">1,275</td><td class="num">1,378</td><td class="num">1,445</td><td class="num up">+5%</td><td class="num">14.0 → 15.6</td><td class="num">654</td><td class="num">173</td><td class="num">27.0</td></tr>
+    </tbody></table>
+    <p class="note">Queries Search Console lists for each page (anonymised queries are not included), per day so the 14 day and 6 day windows compare. Position is weighted by impressions; a higher number = lower on the page.</p>
+    <div class="two-col" style="margin-top:10px;align-items:start;">
+      <div class="takeaway-box win" style="margin-top:0;"><b>Traction: more impressions, and Google picks up the new title wording.</b>
+        <ul>
+          <li><b>Queries that use the new title wording grew from 241 to 418 impressions a day (+73%).</b> FCA queries with “2020” 11 to 29 a day, position 19.7 → 13.5; “who pays” and “risk” queries on FOB shipping point vs destination 3 to 19 a day, position 7.0 → 4.8; CFR “2020” queries position 20.1 → 9.6; FOB guide “free on board” and “2020” queries 114 to 202 a day.</li>
+          <li><b>New reach:</b> Google started showing the 20 pages for 1,831 queries they did not appear for before, 790 impressions a day.</li>
+          <li><b>Existing queries held:</b> impressions on the queries the pages already had grew +3% (+5% in the US). 13 of the 20 pages gained impressions.</li>
+        </ul>
+      </div>
+      <div class="takeaway-box" style="margin-top:0;"><b>Clicks and position: not moving yet.</b>
+        <ul>
+          <li>Clicks on the 20 pages were flat: 30.7 a day on the same weekdays before (17 to 22 Nov) and 30.3 after, in line with the whole site.</li>
+          <li>The average position is lower (10.2 → 11.2 on the same queries) while results are still moving after the core update, and the new queries enter low (around position 25), which pulls the page average down. New queries usually climb only once Google has tested the page for them.</li>
+          <li>Early click gains on 11 pages, led by <a href="https://gofreight.com/glossary/its-terminal-tracking" target="_blank">ITS terminal tracking</a> (4.1 to 7.0 a day), <a href="https://gofreight.com/blog/customs-clearance-timeline" target="_blank">customs clearance timeline</a> (1.0 to 2.3) and <a href="https://gofreight.com/blog/general/what-is-freight-forwarding-and-how-does-it-work.html" target="_blank">what is freight forwarding</a> (0.6 to 1.7); still lower on 8, led by <a href="https://gofreight.com/blog/education/buyer-pays-freight-costs-unraveling-fca-incoterms" target="_blank">FCA Incoterms</a> (4.9 to 2.8) and <a href="https://gofreight.com/glossary/what-is-incoterms" target="_blank">what is Incoterms</a> (8.3 to 5.7).</li>
+          <li><b>Safety check:</b> the what is Incoterms page keeps “incoterms 2026” inside the US top 5 (2.5 before, 3.2 after), so its title stays.</li>
+        </ul>
+      </div>
+    </div>
+    <h3 style="margin-top:14px;font-size:12.5px;">The 20 test pages: impressions per day, 16 to 29 Nov vs 1 to 6 Dec (all countries)</h3>
+    <table class="t"><thead>
+      <tr><th>Page</th><th>New title</th><th class="num">Impr/day before</th><th class="num">Impr/day after</th><th class="num">Δ</th><th class="num">Clicks/day</th><th class="num">Avg position</th></tr>
+    </thead><tbody>
+      <tr><td><a href="https://gofreight.com/blog/industry-insights/top-10-reasons-of-shipping-delays.html" target="_blank">top-10-reasons-of-shipping-delays</a></td><td>Shipping Delays: 10 Common Causes and How to Prevent Them</td><td class="num">180</td><td class="num">334</td><td class="num up">+86%</td><td class="num">0.8 → 1.5</td><td class="num">7.9 → 8.3</td></tr>
+<tr><td><a href="https://gofreight.com/blog/general/what-is-freight-forwarding-and-how-does-it-work.html" target="_blank">what-is-freight-forwarding-and-how-does-it…</a></td><td>What Is a Freight Forwarder? Freight Forwarding Explained</td><td class="num">338</td><td class="num">536</td><td class="num up">+58%</td><td class="num">0.6 → 1.7</td><td class="num">21.7 → 18.3</td></tr>
+<tr><td><a href="https://gofreight.com/glossary/fob-shipping-point-vs-fob-destination" target="_blank">fob-shipping-point-vs-fob-destination</a></td><td>FOB Shipping Point vs FOB Destination: Who Pays and Owns Risk</td><td class="num">629</td><td class="num">853</td><td class="num up">+36%</td><td class="num">0.4 → 1.2</td><td class="num">7.2 → 7.4</td></tr>
+<tr><td><a href="https://gofreight.com/blog/education/how-to-do-custom-clearance-in-usa-for-goods.html" target="_blank">how-to-do-custom-clearance-in-usa-for-goods</a></td><td>What Is Customs Clearance? The US Process in 6 Steps</td><td class="num">225</td><td class="num">296</td><td class="num up">+31%</td><td class="num">0.4 → 0.3</td><td class="num">23.8 → 29.4</td></tr>
+<tr><td><a href="https://gofreight.com/blog/education/a-guide-to-verified-gross-mass-vgm.html" target="_blank">a-guide-to-verified-gross-mass-vgm</a></td><td>VGM Meaning in Shipping: Verified Gross Mass and SOLAS Rules</td><td class="num">304</td><td class="num">397</td><td class="num up">+30%</td><td class="num">0.4 → 0.7</td><td class="num">8.7 → 9.3</td></tr>
+<tr><td><a href="https://gofreight.com/blog/customs-clearance-timeline" target="_blank">customs-clearance-timeline</a></td><td>How Long Does Customs Clearance Take? 2026 US Timelines</td><td class="num">442</td><td class="num">564</td><td class="num up">+28%</td><td class="num">1.0 → 2.3</td><td class="num">8.6 → 9.0</td></tr>
+<tr><td><a href="https://gofreight.com/glossary/its-terminal-tracking" target="_blank">its-terminal-tracking</a></td><td>ITS Terminal Tracking: Long Beach Pier G Container Tracking</td><td class="num">370</td><td class="num">445</td><td class="num up">+20%</td><td class="num">4.1 → 7.0</td><td class="num">6.5 → 6.9</td></tr>
+<tr><td><a href="https://gofreight.com/blog/industry-insights/your-ultimate-guide-to-commercial-invoice-customs-costs.html" target="_blank">your-ultimate-guide-to-commercial-invoice-…</a></td><td>Commercial Invoice for Customs: Required Fields and Example</td><td class="num">99</td><td class="num">114</td><td class="num up">+15%</td><td class="num">0.4 → 0.0</td><td class="num">10.6 → 17.8</td></tr>
+<tr><td><a href="https://gofreight.com/glossary/garden-city-terminal-tracking" target="_blank">garden-city-terminal-tracking</a></td><td>Garden City Terminal Tracking: Savannah Container Status</td><td class="num">212</td><td class="num">243</td><td class="num up">+15%</td><td class="num">1.9 → 1.8</td><td class="num">7.5 → 7.9</td></tr>
+<tr><td><a href="https://gofreight.com/glossary/savannah-terminal-tracking" target="_blank">savannah-terminal-tracking</a></td><td>Port of Savannah Container Tracking</td><td class="num">134</td><td class="num">150</td><td class="num up">+12%</td><td class="num">0.2 → 0.5</td><td class="num">8.9 → 9.5</td></tr>
+<tr><td><a href="https://gofreight.com/glossary/fenix-marine-terminal-tracking" target="_blank">fenix-marine-terminal-tracking</a></td><td>Fenix Marine Terminal Tracking: FMS Container Tracking (Y257)</td><td class="num">242</td><td class="num">268</td><td class="num up">+11%</td><td class="num">0.7 → 0.8</td><td class="num">6.8 → 8.4</td></tr>
+<tr><td><a href="https://gofreight.com/glossary/cbp-form-7507" target="_blank">cbp-form-7507</a></td><td>CBP Form 7507: General Declaration for Aircraft Explained</td><td class="num">90</td><td class="num">100</td><td class="num up">+11%</td><td class="num">0.7 → 1.0</td><td class="num">5.7 → 6.4</td></tr>
+<tr><td><a href="https://gofreight.com/glossary/what-is-incoterms" target="_blank">what-is-incoterms</a></td><td>What Are Incoterms? All 11 Incoterms 2020 Rules (2026 Guide)</td><td class="num">671</td><td class="num">718</td><td class="num up">+7%</td><td class="num">8.3 → 5.7</td><td class="num">5.5 → 6.8</td></tr>
+<tr><td><a href="https://gofreight.com/glossary/everport-terminal-tracking" target="_blank">everport-terminal-tracking</a></td><td>Everport Terminal Tracking: LA, Oakland, Tacoma Containers</td><td class="num">406</td><td class="num">401</td><td class="num down">-1%</td><td class="num">1.0 → 1.3</td><td class="num">5.6 → 6.2</td></tr>
+<tr><td><a href="https://gofreight.com/glossary/understanding-cpt-meaning-in-incoterms.html" target="_blank">understanding-cpt-meaning-in-incoterms</a></td><td>CPT Incoterms 2020: Carriage Paid To Meaning</td><td class="num">481</td><td class="num">470</td><td class="num down">-2%</td><td class="num">0.5 → 1.0</td><td class="num">8.9 → 9.6</td></tr>
+<tr><td><a href="https://gofreight.com/glossary/understanding-cost-and-freight-cfr.html" target="_blank">understanding-cost-and-freight-cfr</a></td><td>CFR Incoterms 2020: Cost and Freight Meaning Explained</td><td class="num">101</td><td class="num">99</td><td class="num down">-2%</td><td class="num">0.1 → 0.0</td><td class="num">9.6 → 15.4</td></tr>
+<tr><td><a href="https://gofreight.com/blog/customs-duty-import-tax-guide" target="_blank">customs-duty-import-tax-guide</a></td><td>What Is Customs Duty? US Import Tax and How It's Calculated</td><td class="num">203</td><td class="num">192</td><td class="num down">-5%</td><td class="num">0.5 → 0.0</td><td class="num">19.0 → 23.7</td></tr>
+<tr><td><a href="https://gofreight.com/blog/education/shipping-container-dimensions-everything-you-need-to-know.html" target="_blank">shipping-container-dimensions-everything-y…</a></td><td>Shipping Container Sizes and Dimensions (20 ft, 40 ft)</td><td class="num">718</td><td class="num">558</td><td class="num down">-22%</td><td class="num">0.5 → 0.3</td><td class="num">26.2 → 47.5</td></tr>
+<tr><td><a href="https://gofreight.com/blog/education/buyer-pays-freight-costs-unraveling-fca-incoterms" target="_blank">buyer-pays-freight-costs-unraveling-fca-in…</a></td><td>FCA Incoterms 2020: Free Carrier Meaning Explained</td><td class="num">2,216</td><td class="num">1,719</td><td class="num down">-22%</td><td class="num">4.9 → 2.8</td><td class="num">5.1 → 6.5</td></tr>
+<tr><td><a href="https://gofreight.com/blog/industry-insights/mastering-fob-in-shipping-a-complete-guide.html" target="_blank">mastering-fob-in-shipping-a-complete-guide</a></td><td>FOB Meaning in Shipping: Free on Board (Incoterms 2020)</td><td class="num">1,232</td><td class="num">918</td><td class="num down">-25%</td><td class="num">1.6 → 0.3</td><td class="num">8.1 → 11.3</td></tr>
+    </tbody></table>
+    <p class="note">Sorted by change in impressions. Small pages move a lot on a few searches; the full read after 4 January uses 28 days.</p>
+  </section>
+
+
+  <section>
+    <h2>Google Generative AI Features: Impressions Fell With the Core Update</h2>
+    <div class="two-col" style="align-items:start;">
+      <div>
+        <table class="t"><thead>
+          <tr><th>Google Search Console (web)</th><th class="num">September</th><th class="num">October</th><th class="num">November</th><th class="num">Δ % Oct → Nov</th></tr>
+        </thead><tbody>
+          <tr><td>Impressions in generative AI features</td><td class="num">379,213</td><td class="num">543,010</td><td class="num">432,978</td><td class="num down">-20.3%</td></tr>
+<tr><td>Impressions outside AI features</td><td class="num">1,069,693</td><td class="num">1,152,812</td><td class="num">1,051,578</td><td class="num down">-8.8%</td></tr>
+<tr><td>All web impressions</td><td class="num">1,448,906</td><td class="num">1,695,822</td><td class="num">1,484,556</td><td class="num down">-12.5%</td></tr>
+<tr class="subtotal"><td>AI features share of impressions</td><td class="num">26.2%</td><td class="num">32.0%</td><td class="num">29.2%</td><td class="num">-2.8 pts</td></tr>
+<tr><td>Clicks from searches showing AI features</td><td class="num"></td><td class="num">2,833</td><td class="num">1,954</td><td class="num down">-31.0%</td></tr>
+        </tbody></table>
+        <p class="note">Google Search Console export, Performance filtered to generative AI features, gofreight.com property, date basis; all web impressions from the same property on the same basis. These totals are date based, so they sit slightly below the page based impression totals in the other tables. Clicks for AI features are only available from this export onward.</p>
+        <div class="takeaway-box"><b>Read:</b> GoFreight pages were shown inside Google's generative AI features <b>432,978 times in November</b>, -20.3% vs October, and the AI features share of all impressions fell from 32.0% to 29.2%. Weekly, AI feature impressions peaked at <b>150,861 in the week of Oct 26</b> and fell to <b>62,369 in the week of Nov 23</b> as the core update rolled out: the same update that moved the organic results also changed which pages Google quotes in its AI answers.</div>
+      </div>
+      <div>
+        <div class="chart-card" style="padding:10px 12px;">
+          <h3>Weekly impressions: inside vs outside AI features</h3>
+          <div class="sub">GSC export, weeks Sep 7 to Nov 23</div>
+          <div class="chart-canvas-wrap" style="height:180px;"><canvas id="chart4"></canvas></div>
+        </div>
+      </div>
+    </div>
+    <div class="two-col" style="align-items:start;margin-top:14px;">
+      <div>
+        <h3 style="font-size:12.5px;margin:0 0 6px;">Falling pages: biggest losses in AI feature impressions</h3>
+        <table class="t"><thead>
+          <tr><th>Page</th><th class="num">AI impr · Oct</th><th class="num">AI impr · Nov</th><th class="num">Δ</th><th class="num">AI clicks Oct → Nov</th></tr>
+        </thead><tbody>
+          <tr><td><a href="https://gofreight.com/blog/industry-insights/mastering-fob-in-shipping-a-complete-guide.html" target="_blank">/blog/industry-insights/mastering-fob-in-shipping-a-comple…</a></td><td class="num">46,234</td><td class="num">23,954</td><td class="num down">-22,280</td><td class="num">103 → 53</td></tr>
+<tr><td><a href="https://gofreight.com/glossary/fob-shipping-point-vs-fob-destination" target="_blank">/glossary/fob-shipping-point-vs-fob-destination</a></td><td class="num">22,382</td><td class="num">9,903</td><td class="num down">-12,479</td><td class="num">28 → 6</td></tr>
+<tr><td><a href="https://gofreight.com/blog/education/buyer-pays-freight-costs-unraveling-fca-incoterms" target="_blank">/blog/education/buyer-pays-freight-costs-unraveling-fca-in…</a></td><td class="num">67,874</td><td class="num">55,882</td><td class="num down">-11,992</td><td class="num">241 → 146</td></tr>
+<tr><td><a href="https://gofreight.com/blog/education/understanding-exw-meaning-in-international-trade" target="_blank">/blog/education/understanding-exw-meaning-in-international…</a></td><td class="num">25,204</td><td class="num">13,959</td><td class="num down">-11,245</td><td class="num">39 → 13</td></tr>
+<tr><td><a href="https://gofreight.com/glossary/understanding-cpt-meaning-in-incoterms.html" target="_blank">/glossary/understanding-cpt-meaning-in-incoterms.html</a></td><td class="num">17,114</td><td class="num">6,123</td><td class="num down">-10,991</td><td class="num">29 → 9</td></tr>
+<tr><td><a href="https://gofreight.com/blog/education/how-to-do-custom-clearance-in-usa-for-goods.html" target="_blank">/blog/education/how-to-do-custom-clearance-in-usa-for-good…</a></td><td class="num">20,762</td><td class="num">9,876</td><td class="num down">-10,886</td><td class="num">65 → 32</td></tr>
+<tr><td><a href="https://gofreight.com/blog/education/shipping-container-dimensions-everything-you-need-to-know.html" target="_blank">/blog/education/shipping-container-dimensions-everything-y…</a></td><td class="num">16,844</td><td class="num">11,019</td><td class="num down">-5,825</td><td class="num">49 → 21</td></tr>
+<tr><td><a href="https://gofreight.com/glossary/understanding-cost-and-freight-cfr.html" target="_blank">/glossary/understanding-cost-and-freight-cfr.html</a></td><td class="num">7,149</td><td class="num">2,480</td><td class="num down">-4,669</td><td class="num">26 → 4</td></tr>
+        </tbody></table>
+      </div>
+      <div>
+        <h3 style="font-size:12.5px;margin:0 0 6px;">Rising pages: biggest gains in AI feature impressions</h3>
+        <table class="t"><thead>
+          <tr><th>Page</th><th class="num">AI impr · Oct</th><th class="num">AI impr · Nov</th><th class="num">Δ</th><th class="num">AI clicks Oct → Nov</th></tr>
+        </thead><tbody>
+          <tr><td><a href="https://gofreight.com/" target="_blank">gofreight.com/ (homepage)</a></td><td class="num">13,050</td><td class="num">15,774</td><td class="num up">+2,724</td><td class="num">119 → 97</td></tr>
+<tr><td><a href="https://gofreight.com/glossary/ocean-carrier-alliances" target="_blank">/glossary/ocean-carrier-alliances</a></td><td class="num">1,865</td><td class="num">4,554</td><td class="num up">+2,689</td><td class="num">23 → 43</td></tr>
+<tr><td><a href="https://gofreight.com/blog/education/understanding-ex-works-in-international-trade.html" target="_blank">/blog/education/understanding-ex-works-in-international-tr…</a></td><td class="num">13,575</td><td class="num">16,076</td><td class="num up">+2,501</td><td class="num">40 → 33</td></tr>
+<tr><td><a href="https://gofreight.com/glossary/standard-carrier-alpha-code" target="_blank">/glossary/standard-carrier-alpha-code</a></td><td class="num">1,647</td><td class="num">3,765</td><td class="num up">+2,118</td><td class="num">10 → 30</td></tr>
+<tr><td><a href="https://gofreight.com/blog/shipping-from-india-to-usa" target="_blank">/blog/shipping-from-india-to-usa</a></td><td class="num">1,604</td><td class="num">3,713</td><td class="num up">+2,109</td><td class="num">11 → 32</td></tr>
+<tr><td><a href="https://gofreight.com/glossary/bill-of-lading" target="_blank">/glossary/bill-of-lading</a></td><td class="num">276</td><td class="num">2,311</td><td class="num up">+2,035</td><td class="num">2 → 13</td></tr>
+<tr><td><a href="https://gofreight.com/blog/freight-payment-software-guide" target="_blank">/blog/freight-payment-software-guide</a></td><td class="num">35</td><td class="num">1,804</td><td class="num up">+1,769</td><td class="num">0 → 1</td></tr>
+<tr><td><a href="https://gofreight.com/blog/best-supply-chain-optimization-software" target="_blank">/blog/best-supply-chain-optimization-software</a></td><td class="num">878</td><td class="num">2,595</td><td class="num up">+1,717</td><td class="num">0 → 2</td></tr>
+<tr><td><a href="https://gofreight.com/glossary/port-newark-container-terminal-tracking" target="_blank">/glossary/port-newark-container-terminal-tracking</a></td><td class="num">0</td><td class="num">1,596</td><td class="num up">+1,596</td><td class="num">0 → 2</td></tr>
+<tr><td><a href="https://gofreight.com/blog/education/top-freight-forwarding-industry-news-websites-to-follow" target="_blank">/blog/education/top-freight-forwarding-industry-news-websi…</a></td><td class="num">2,209</td><td class="num">3,796</td><td class="num up">+1,587</td><td class="num">22 → 11</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+    <p class="note">Page level figures from the Search Console comparison export (Nov 1 to 30 vs Oct 1 to 31, generative AI features); clicks in the last column are clicks from searches where the AI feature was shown.</p>
+    <div class="takeaway-box win"><b>What the rising and falling pages tell us:</b>
+      <ul>
+        <li><b>The Incoterm pages lost their place in AI answers.</b> Six Incoterm pages (FOB guide, FOB shipping point, FCA, EXW meaning, CPT, CFR) went from 185,957 to 112,301 AI feature impressions, about <b>67% of the total decline</b>. These were October's biggest risers; after the update Google quotes the rule owner (ICC) and the carriers for these definitions.</li>
+        <li><b>Shipping terms and forwarder topics rose.</b> The <a href="https://gofreight.com/glossary/standard-carrier-alpha-code" target="_blank">SCAC code</a> page (refreshed 12 Nov), <a href="https://gofreight.com/glossary/bill-of-lading" target="_blank">bill of lading</a>, <a href="https://gofreight.com/glossary/ocean-carrier-alliances" target="_blank">ocean carrier alliances</a>, <a href="https://gofreight.com/glossary/isf-importer-security-filing" target="_blank">ISF</a> and <a href="https://gofreight.com/blog/shipping-from-india-to-usa" target="_blank">shipping from India to the USA</a> gained, and their AI clicks rose too (SCAC 10 to 30, bill of lading 2 to 13).</li>
+        <li><b>The homepage</b> appeared more often in AI features (13,050 to 15,774), and software topics entered (<a href="https://gofreight.com/blog/freight-payment-software-guide" target="_blank">freight payment software guide</a>, <a href="https://gofreight.com/blog/tms-vs-wms" target="_blank">TMS vs WMS</a>).</li>
+        <li><b>The US fell -27.5%</b> in AI feature impressions (212,612 to 154,144), more than the other markets, the same pattern as the organic clicks.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Subfolder Performance (November vs October), with AI Citation Coverage</h2>
+    <table class="t"><thead>
+      <tr><th>Subfolder</th><th class="num">October Clicks</th><th class="num">November Clicks</th><th class="num">Click Δ</th><th class="num">Δ %</th><th class="num">October Impr</th><th class="num">November Impr</th><th class="num aeo">Pages Cited · October</th><th class="num aeo">Pages Cited · November</th></tr>
+    </thead><tbody>
+      <tr><td>Blog</td><td class="num">4,263</td><td class="num">3,271</td><td class="num down">-992</td><td class="num down">-23.3%</td><td class="num">1,305,192</td><td class="num">1,056,181</td><td class="num aeo">112 <span style="color:var(--slate-5)">(7,478)</span></td><td class="num aeo">114 <span style="color:var(--slate-5)">(7,599)</span></td></tr>
+<tr><td>Homepage</td><td class="num">1,220</td><td class="num">1,047</td><td class="num down">-173</td><td class="num down">-14.2%</td><td class="num">42,386</td><td class="num">49,582</td><td class="num aeo">2 <span style="color:var(--slate-5)">(164)</span></td><td class="num aeo">1 <span style="color:var(--slate-5)">(159)</span></td></tr>
+<tr><td>Glossary</td><td class="num">2,176</td><td class="num">1,788</td><td class="num down">-388</td><td class="num down">-17.8%</td><td class="num">369,958</td><td class="num">380,037</td><td class="num aeo">7 <span style="color:var(--slate-5)">(63)</span></td><td class="num aeo">6 <span style="color:var(--slate-5)">(86)</span></td></tr>
+<tr><td>Solutions</td><td class="num">14</td><td class="num">20</td><td class="num up">+6</td><td class="num up">+42.9%</td><td class="num">9,998</td><td class="num">14,123</td><td class="num aeo">9 <span style="color:var(--slate-5)">(84)</span></td><td class="num aeo">8 <span style="color:var(--slate-5)">(124)</span></td></tr>
+<tr><td>Product</td><td class="num">59</td><td class="num">54</td><td class="num down">-5</td><td class="num down">-8.5%</td><td class="num">11,176</td><td class="num">14,538</td><td class="num aeo">9 <span style="color:var(--slate-5)">(669)</span></td><td class="num aeo">7 <span style="color:var(--slate-5)">(824)</span></td></tr>
+<tr><td>Pricing</td><td class="num">27</td><td class="num">17</td><td class="num down">-10</td><td class="num down">-37.0%</td><td class="num">4,038</td><td class="num">4,202</td><td class="num aeo">1 <span style="color:var(--slate-5)">(21)</span></td><td class="num aeo">1 <span style="color:var(--slate-5)">(38)</span></td></tr>
+<tr><td>Other (Company, Tools, etc.)</td><td class="num">476</td><td class="num">398</td><td class="num down">-78</td><td class="num down">-16.4%</td><td class="num">48,060</td><td class="num">53,326</td><td class="num aeo">115 <span style="color:var(--slate-5)">(1,404)</span></td><td class="num aeo">108 <span style="color:var(--slate-5)">(1,594)</span></td></tr>
+<tr class="subtotal"><td>TOTAL (gofreight.com)</td><td class="num">8,235</td><td class="num">6,595</td><td class="num down">-1,640</td><td class="num down">-19.9%</td><td class="num">1,790,808</td><td class="num">1,571,989</td><td class="num aeo">255 <span style="color:var(--slate-5)">(9,883)</span></td><td class="num aeo">245 <span style="color:var(--slate-5)">(10,424)</span></td></tr>
+    </tbody></table>
+    <p class="note">Totals reflect the primary gofreight.com property (support / api / archive subdomains excluded per the filter). <b>Pages Cited by AI</b> = distinct pages cited as a source by ChatGPT, Perplexity, or Google AI in WorkDuo tracked responses that month, shown as <i>pages (total citations)</i>.</p>
+    <div class="takeaway-box"><b>Read:</b> <b>Blog fell -23.3%</b> (4,263 to 3,271) and <b>Glossary -17.8%</b> (2,176 to 1,788): the Incoterm, customs and terminal tracking pages carry most of the loss (<a href="https://gofreight.com/glossary/what-is-incoterms" target="_blank">what is Incoterms</a> 612 to 384, <a href="https://gofreight.com/blog/education/buyer-pays-freight-costs-unraveling-fca-incoterms" target="_blank">FCA Incoterms</a> 383 to 277, <a href="https://gofreight.com/blog/industry-insights/mastering-fob-in-shipping-a-complete-guide.html" target="_blank">FOB in shipping</a> 229 to 125). The homepage eased -14.2% (1,220 to 1,047) with lower brand clicks. The product and solution pages gained impressions (Product +30%, Solutions +41%) while the education pages lost them. Pages that grew: <a href="https://gofreight.com/glossary/standard-carrier-alpha-code" target="_blank">SCAC code</a> (17 to 68, refreshed 12 Nov), <a href="https://gofreight.com/glossary/ocean-carrier-alliances" target="_blank">ocean carrier alliances</a> (48 to 96) and <a href="https://gofreight.com/blog/maritime-disruption" target="_blank">maritime disruption</a> (59 to 95).</div>
+  </section>
+
+  <section>
+    <h2>Top 30 Pages by Clicks (November vs October), with AI Citations per Page</h2>
+    <table class="t"><thead>
+      <tr><th>#</th><th>Page</th><th>NovaStacks Work</th><th class="num">October Clicks</th><th class="num">November Clicks</th><th class="num">Δ Clicks</th><th class="num">November Impr</th><th class="num aeo">AI Citations · October</th><th class="num aeo">AI Citations · November</th></tr>
+    </thead><tbody>
+      <tr><td class="num">1</td><td><a href="https://gofreight.com/" target="_blank">gofreight.com/ (homepage)</a></td><td></td><td class="num">1,220</td><td class="num">1,047</td><td class="num down">-173</td><td class="num">49,582</td><td class="num aeo">164</td><td class="num aeo">159</td></tr>
+<tr><td class="num">2</td><td><a href="https://gofreight.com/glossary/what-is-incoterms" target="_blank">/glossary/what-is-incoterms</a></td><td><span style="background:#e6f4f1;color:#0f766e;padding:1px 6px;border-radius:4px;font-size:11px;white-space:nowrap;font-weight:600" title="Latest: 2026-11-30">🔄 NS · Updated Nov 2026</span></td><td class="num">612</td><td class="num">384</td><td class="num down">-228</td><td class="num">23,897</td><td class="num aeo">0</td><td class="num aeo">0</td></tr>
+<tr><td class="num">3</td><td><a href="https://gofreight.com/blog/education/buyer-pays-freight-costs-unraveling-fca-incoterms" target="_blank">/blog/…/buyer-pays-freight-costs-unraveling-fca-incoterms</a></td><td><span style="background:#e6f4f1;color:#0f766e;padding:1px 6px;border-radius:4px;font-size:11px;white-space:nowrap;font-weight:600" title="Latest: 2026-11-30">🔄 NS · Updated Nov 2026</span></td><td class="num">383</td><td class="num">277</td><td class="num down">-106</td><td class="num">95,528</td><td class="num aeo">0</td><td class="num aeo">0</td></tr>
+<tr><td class="num">4</td><td><a href="https://gofreight.com/blog/freights-snap/global-top-freight-forwarders" target="_blank">/blog/freights-snap/global-top-freight-forwarders</a></td><td><span style="background:#e6f4f1;color:#0f766e;padding:1px 6px;border-radius:4px;font-size:11px;white-space:nowrap;font-weight:600" title="Latest: 2026-11-12">🔄 NS · Updated Nov 2026</span></td><td class="num">295</td><td class="num">227</td><td class="num down">-68</td><td class="num">18,897</td><td class="num aeo">3</td><td class="num aeo">1</td></tr>
+<tr><td class="num">5</td><td><a href="https://gofreight.com/glossary/its-terminal-tracking" target="_blank">/glossary/its-terminal-tracking</a></td><td><span style="background:#e6f4f1;color:#0f766e;padding:1px 6px;border-radius:4px;font-size:11px;white-space:nowrap;font-weight:600" title="Latest: 2026-11-30">🔄 NS · Updated Nov 2026</span></td><td class="num">243</td><td class="num">198</td><td class="num down">-45</td><td class="num">15,162</td><td class="num aeo">0</td><td class="num aeo">0</td></tr>
+<tr><td class="num">6</td><td><a href="https://gofreight.com/blog/education/top-freight-forwarding-training-courses" target="_blank">/blog/education/top-freight-forwarding-training-courses</a></td><td><span style="background:#e6f4f1;color:#0f766e;padding:1px 6px;border-radius:4px;font-size:11px;white-space:nowrap;font-weight:600" title="Latest: 2026-05-14">🔄 NS · Updated May 2026</span></td><td class="num">213</td><td class="num">150</td><td class="num down">-63</td><td class="num">6,812</td><td class="num aeo">0</td><td class="num aeo">0</td></tr>
+<tr><td class="num">7</td><td><a href="https://gofreight.com/blog/customs-clearance-status-codes" target="_blank">/blog/customs-clearance-status-codes</a></td><td><span style="background:#eafaf0;color:#15803d;padding:1px 6px;border-radius:4px;font-size:11px;white-space:nowrap;font-weight:600" title="Latest: 2026-08-17">🆕 NS · Created Aug 2026</span></td><td class="num">144</td><td class="num">140</td><td class="num down">-4</td><td class="num">39,695</td><td class="num aeo">0</td><td class="num aeo">0</td></tr>
+<tr><td class="num">8</td><td><a href="https://gofreight.com/blog/industry-insights/mastering-fob-in-shipping-a-complete-guide.html" target="_blank">/blog/…/mastering-fob-in-shipping-a-complete-guide</a></td><td><span style="background:#e6f4f1;color:#0f766e;padding:1px 6px;border-radius:4px;font-size:11px;white-space:nowrap;font-weight:600" title="Latest: 2026-11-30">🔄 NS · Updated Nov 2026</span></td><td class="num">229</td><td class="num">125</td><td class="num down">-104</td><td class="num">61,491</td><td class="num aeo">0</td><td class="num aeo">0</td></tr>
+<tr><td class="num">9</td><td><a href="https://gofreight.com/glossary/scfi" target="_blank">/glossary/scfi</a></td><td><span style="background:#e6f4f1;color:#0f766e;padding:1px 6px;border-radius:4px;font-size:11px;white-space:nowrap;font-weight:600" title="Latest: 2026-07-02">🔄 NS · Updated Jul 2026</span></td><td class="num">142</td><td class="num">118</td><td class="num down">-24</td><td class="num">13,186</td><td class="num aeo">2</td><td class="num aeo">0</td></tr>
+<tr><td class="num">10</td><td><a href="https://gofreight.com/blog/customs-clearance-timeline" target="_blank">/blog/customs-clearance-timeline</a></td><td><span style="background:#e6f4f1;color:#0f766e;padding:1px 6px;border-radius:4px;font-size:11px;white-space:nowrap;font-weight:600" title="Latest: 2026-11-30">🔄 NS · Updated Nov 2026</span></td><td class="num">170</td><td class="num">109</td><td class="num down">-61</td><td class="num">31,885</td><td class="num aeo">2</td><td class="num aeo">5</td></tr>
+<tr><td class="num">11</td><td><a href="https://gofreight.com/blog/education/understanding-ex-works-in-international-trade.html" target="_blank">/blog/education/understanding-ex-works-in-international-trade</a></td><td><span style="background:#e6f4f1;color:#0f766e;padding:1px 6px;border-radius:4px;font-size:11px;white-space:nowrap;font-weight:600" title="Latest: 2026-07-16">🔄 NS · Updated Jul 2026</span></td><td class="num">116</td><td class="num">102</td><td class="num down">-14</td><td class="num">43,957</td><td class="num aeo">0</td><td class="num aeo">0</td></tr>
+<tr><td class="num">12</td><td><a href="https://gofreight.com/glossary/ocean-carrier-alliances" target="_blank">/glossary/ocean-carrier-alliances</a></td><td><span style="background:#e6f4f1;color:#0f766e;padding:1px 6px;border-radius:4px;font-size:11px;white-space:nowrap;font-weight:600" title="Latest: 2026-09-11">🔄 NS · Updated Sep 2026</span></td><td class="num">48</td><td class="num">96</td><td class="num up">+48</td><td class="num">8,395</td><td class="num aeo">0</td><td class="num aeo">0</td></tr>
+<tr><td class="num">13</td><td><a href="https://gofreight.com/blog/maritime-disruption" target="_blank">/blog/maritime-disruption</a></td><td><span style="background:#eafaf0;color:#15803d;padding:1px 6px;border-radius:4px;font-size:11px;white-space:nowrap;font-weight:600" title="Latest: 2026-07-07">🆕 NS · Created Jul 2026</span></td><td class="num">59</td><td class="num">95</td><td class="num up">+36</td><td class="num">16,138</td><td class="num aeo">0</td><td class="num aeo">0</td></tr>
+<tr><td class="num">14</td><td><a href="https://gofreight.com/blog/education/how-to-do-custom-clearance-in-usa-for-goods.html" target="_blank">/blog/education/how-to-do-custom-clearance-in-usa-for-goods</a></td><td><span style="background:#e6f4f1;color:#0f766e;padding:1px 6px;border-radius:4px;font-size:11px;white-space:nowrap;font-weight:600" title="Latest: 2026-11-30">🔄 NS · Updated Nov 2026</span></td><td class="num">116</td><td class="num">86</td><td class="num down">-30</td><td class="num">31,790</td><td class="num aeo">0</td><td class="num aeo">0</td></tr>
+<tr><td class="num">15</td><td><a href="https://gofreight.com/blog/education/what-is-the-profit-margin-for-freight-forwarders.html" target="_blank">/blog/…/what-is-the-profit-margin-for-freight-forwarders</a></td><td><span style="background:#e6f4f1;color:#0f766e;padding:1px 6px;border-radius:4px;font-size:11px;white-space:nowrap;font-weight:600" title="Latest: 2026-08-11">🔄 NS · Updated Aug 2026</span></td><td class="num">104</td><td class="num">86</td><td class="num down">-18</td><td class="num">6,143</td><td class="num aeo">0</td><td class="num aeo">0</td></tr>
+<tr><td class="num">16</td><td><a href="https://gofreight.com/glossary/garden-city-terminal-tracking" target="_blank">/glossary/garden-city-terminal-tracking</a></td><td><span style="background:#e6f4f1;color:#0f766e;padding:1px 6px;border-radius:4px;font-size:11px;white-space:nowrap;font-weight:600" title="Latest: 2026-11-30">🔄 NS · Updated Nov 2026</span></td><td class="num">163</td><td class="num">86</td><td class="num down">-77</td><td class="num">7,957</td><td class="num aeo">0</td><td class="num aeo">1</td></tr>
+<tr><td class="num">17</td><td><a href="https://gofreight.com/blog/education/the-complete-guide-to-ddu-and-delivery-duty-unpaid.html" target="_blank">/blog/…/the-complete-guide-to-ddu-and-delivery-duty-unpaid</a></td><td><span style="background:#e6f4f1;color:#0f766e;padding:1px 6px;border-radius:4px;font-size:11px;white-space:nowrap;font-weight:600" title="Latest: 2026-05-18">🔄 NS · Updated May 2026</span></td><td class="num">127</td><td class="num">75</td><td class="num down">-52</td><td class="num">24,621</td><td class="num aeo">0</td><td class="num aeo">0</td></tr>
+<tr><td class="num">18</td><td><a href="https://gofreight.com/blog/industry-insights/top-10-reasons-of-shipping-delays.html" target="_blank">/blog/industry-insights/top-10-reasons-of-shipping-delays</a></td><td><span style="background:#e6f4f1;color:#0f766e;padding:1px 6px;border-radius:4px;font-size:11px;white-space:nowrap;font-weight:600" title="Latest: 2026-11-30">🔄 NS · Updated Nov 2026</span></td><td class="num">86</td><td class="num">70</td><td class="num down">-16</td><td class="num">11,882</td><td class="num aeo">0</td><td class="num aeo">0</td></tr>
+<tr><td class="num">19</td><td><a href="https://gofreight.com/glossary/standard-carrier-alpha-code" target="_blank">/glossary/standard-carrier-alpha-code</a></td><td><span style="background:#e6f4f1;color:#0f766e;padding:1px 6px;border-radius:4px;font-size:11px;white-space:nowrap;font-weight:600" title="Latest: 2026-11-12">🔄 NS · Updated Nov 2026</span></td><td class="num">17</td><td class="num">68</td><td class="num up">+51</td><td class="num">8,343</td><td class="num aeo">0</td><td class="num aeo">0</td></tr>
+<tr><td class="num">20</td><td><a href="https://gofreight.com/blog/temperature-controlled-freight" target="_blank">/blog/temperature-controlled-freight</a></td><td><span style="background:#e6f4f1;color:#0f766e;padding:1px 6px;border-radius:4px;font-size:11px;white-space:nowrap;font-weight:600" title="Latest: 2026-11-12">🔄 NS · Updated Nov 2026</span></td><td class="num">33</td><td class="num">64</td><td class="num up">+31</td><td class="num">12,476</td><td class="num aeo">0</td><td class="num aeo">0</td></tr>
+<tr><td class="num">21</td><td><a href="https://gofreight.com/blog/education/unpacking-the-telex-release-in-shipping.html" target="_blank">/blog/education/unpacking-the-telex-release-in-shipping</a></td><td><span style="background:#e6f4f1;color:#0f766e;padding:1px 6px;border-radius:4px;font-size:11px;white-space:nowrap;font-weight:600" title="Latest: 2026-09-11">🔄 NS · Updated Sep 2026</span></td><td class="num">89</td><td class="num">62</td><td class="num down">-27</td><td class="num">14,507</td><td class="num aeo">0</td><td class="num aeo">0</td></tr>
+<tr><td class="num">22</td><td><a href="https://gofreight.com/blog/industry-insights/navigating-us-import-export-license-essentials.html" target="_blank">/blog/…/navigating-us-import-export-license-essentials</a></td><td><span style="background:#e6f4f1;color:#0f766e;padding:1px 6px;border-radius:4px;font-size:11px;white-space:nowrap;font-weight:600" title="Latest: 2026-11-12">🔄 NS · Updated Nov 2026</span></td><td class="num">12</td><td class="num">60</td><td class="num up">+48</td><td class="num">3,493</td><td class="num aeo">0</td><td class="num aeo">0</td></tr>
+<tr><td class="num">23</td><td><a href="https://gofreight.com/blog/customs-duty-import-tax-guide" target="_blank">/blog/customs-duty-import-tax-guide</a></td><td><span style="background:#e6f4f1;color:#0f766e;padding:1px 6px;border-radius:4px;font-size:11px;white-space:nowrap;font-weight:600" title="Latest: 2026-11-30">🔄 NS · Updated Nov 2026</span></td><td class="num">43</td><td class="num">57</td><td class="num up">+14</td><td class="num">51,364</td><td class="num aeo">0</td><td class="num aeo">0</td></tr>
+<tr><td class="num">24</td><td><a href="https://gofreight.com/glossary/bayport-container-terminal" target="_blank">/glossary/bayport-container-terminal</a></td><td><span style="background:#e6f4f1;color:#0f766e;padding:1px 6px;border-radius:4px;font-size:11px;white-space:nowrap;font-weight:600" title="Latest: 2026-10-19">🔄 NS · Updated Oct 2026</span></td><td class="num">26</td><td class="num">56</td><td class="num up">+30</td><td class="num">15,830</td><td class="num aeo">0</td><td class="num aeo">0</td></tr>
+<tr><td class="num">25</td><td><a href="https://gofreight.com/glossary/fenix-marine-terminal-tracking" target="_blank">/glossary/fenix-marine-terminal-tracking</a></td><td><span style="background:#e6f4f1;color:#0f766e;padding:1px 6px;border-radius:4px;font-size:11px;white-space:nowrap;font-weight:600" title="Latest: 2026-11-30">🔄 NS · Updated Nov 2026</span></td><td class="num">117</td><td class="num">55</td><td class="num down">-62</td><td class="num">10,874</td><td class="num aeo">0</td><td class="num aeo">0</td></tr>
+<tr><td class="num">26</td><td><a href="https://gofreight.com/blog/shipping-from-india-to-usa" target="_blank">/blog/shipping-from-india-to-usa</a></td><td><span style="background:#e6f4f1;color:#0f766e;padding:1px 6px;border-radius:4px;font-size:11px;white-space:nowrap;font-weight:600" title="Latest: 2026-08-02">🔄 NS · Updated Aug 2026</span></td><td class="num">29</td><td class="num">53</td><td class="num up">+24</td><td class="num">8,374</td><td class="num aeo">0</td><td class="num aeo">0</td></tr>
+<tr><td class="num">27</td><td><a href="https://gofreight.com/glossary/terminal-handling-charges-thc" target="_blank">/glossary/terminal-handling-charges-thc</a></td><td><span style="background:#e6f4f1;color:#0f766e;padding:1px 6px;border-radius:4px;font-size:11px;white-space:nowrap;font-weight:600" title="Latest: 2026-08-02">🔄 NS · Updated Aug 2026</span></td><td class="num">52</td><td class="num">53</td><td class="num up">+1</td><td class="num">9,682</td><td class="num aeo">0</td><td class="num aeo">0</td></tr>
+<tr><td class="num">28</td><td><a href="https://gofreight.com/blog/general/what-is-freight-forwarding-and-how-does-it-work.html" target="_blank">/blog/general/what-is-freight-forwarding-and-how-does-it-work</a></td><td><span style="background:#e6f4f1;color:#0f766e;padding:1px 6px;border-radius:4px;font-size:11px;white-space:nowrap;font-weight:600" title="Latest: 2026-11-30">🔄 NS · Updated Nov 2026</span></td><td class="num">90</td><td class="num">51</td><td class="num down">-39</td><td class="num">17,566</td><td class="num aeo">89</td><td class="num aeo">73</td></tr>
+<tr><td class="num">29</td><td><a href="https://gofreight.com/blog/education/10-best-books-on-freight-forwarding-to-read.html" target="_blank">/blog/education/10-best-books-on-freight-forwarding-to-read</a></td><td></td><td class="num">63</td><td class="num">50</td><td class="num down">-13</td><td class="num">5,456</td><td class="num aeo">0</td><td class="num aeo">0</td></tr>
+<tr><td class="num">30</td><td><a href="https://gofreight.com/blog/education/understanding-exw-meaning-in-international-trade" target="_blank">/blog/…/understanding-exw-meaning-in-international-trade</a></td><td><span style="background:#e6f4f1;color:#0f766e;padding:1px 6px;border-radius:4px;font-size:11px;white-space:nowrap;font-weight:600" title="Latest: 2026-09-11">🔄 NS · Updated Sep 2026</span></td><td class="num">94</td><td class="num">50</td><td class="num down">-44</td><td class="num">36,680</td><td class="num aeo">0</td><td class="num aeo">0</td></tr>
+<tr class="subtotal"><td colspan="3">SUBTOTAL (Top 30)</td><td class="num">5,135</td><td class="num">4,150</td><td class="num down">-985</td><td class="num"></td><td class="num aeo">260</td><td class="num aeo">239</td></tr>
+    </tbody></table>
+    <p class="note"><b>NovaStacks Work</b> flags each blog / glossary page from the content delivery tracker: <span style="background:#eafaf0;color:#15803d;padding:1px 5px;border-radius:4px;font-size:11px;font-weight:600">🆕 NS · Created</span> = a new NovaStacks article (month it went live), <span style="background:#e6f4f1;color:#0f766e;padding:1px 5px;border-radius:4px;font-size:11px;font-weight:600">🔄 NS · Updated</span> = an existing page NovaStacks last refreshed (latest update month; hover for the exact date). Pages with no flag are legacy GoFreight content NovaStacks has not touched. <b>AI Citations</b> = WorkDuo tracked AI responses citing this page as a source in the month.</p>
+  </section>
+
+  <section>
+    <h2>Top 15 Most Cited Pages by AI: A Different List Than the Click Winners</h2>
+    <table class="t"><thead>
+      <tr><th>#</th><th>Page</th><th>NovaStacks Work</th><th class="num aeo">AI Citations · October</th><th class="num aeo">AI Citations · November</th><th class="num">Δ</th><th class="num">November Clicks</th><th class="num">In Click Top 30?</th></tr>
+    </thead><tbody>
+      <tr><td class="num">1</td><td><a href="https://gofreight.com/blog/best-freight-management-software" target="_blank">/blog/best-freight-management-software</a></td><td><span style="background:#e6f4f1;color:#0f766e;padding:1px 6px;border-radius:4px;font-size:11px;white-space:nowrap;font-weight:600" title="Latest: 2026-10-14">🔄 NS · Updated Oct 2026</span></td><td class="num aeo">618</td><td class="num aeo">736</td><td class="num up">+118</td><td class="num">2</td><td class="num" style="color:var(--slate-5)">no</td></tr>
+<tr><td class="num">2</td><td><a href="https://gofreight.com/blog/freight-forwarder-tech-stack" target="_blank">/blog/freight-forwarder-tech-stack</a></td><td><span style="background:#e6f4f1;color:#0f766e;padding:1px 6px;border-radius:4px;font-size:11px;white-space:nowrap;font-weight:600" title="Latest: 2026-10-14">🔄 NS · Updated Oct 2026</span></td><td class="num aeo">205</td><td class="num aeo">302</td><td class="num up">+97</td><td class="num">5</td><td class="num" style="color:var(--slate-5)">no</td></tr>
+<tr><td class="num">3</td><td><a href="https://gofreight.com/blog/freight-management-software-api-capabilities" target="_blank">/blog/freight-management-software-api-capabilities</a></td><td><span style="background:#e6f4f1;color:#0f766e;padding:1px 6px;border-radius:4px;font-size:11px;white-space:nowrap;font-weight:600" title="Latest: 2026-10-14">🔄 NS · Updated Oct 2026</span></td><td class="num aeo">111</td><td class="num aeo">204</td><td class="num up">+93</td><td class="num">1</td><td class="num" style="color:var(--slate-5)">no</td></tr>
+<tr><td class="num">4</td><td><a href="https://gofreight.com/product/freight-billing-accounting" target="_blank">/product/freight-billing-accounting</a></td><td><span style="background:#e6f4f1;color:#0f766e;padding:1px 6px;border-radius:4px;font-size:11px;white-space:nowrap;font-weight:600" title="Latest: 2026-11-03">🔄 NS · Updated Nov 2026</span></td><td class="num aeo">149</td><td class="num aeo">240</td><td class="num up">+91</td><td class="num">17</td><td class="num" style="color:var(--slate-5)">no</td></tr>
+<tr><td class="num">5</td><td><a href="https://gofreight.com/blog/solution/blog-customer-portal.html" target="_blank">/blog/solution/blog-customer-portal</a></td><td><span style="background:#e6f4f1;color:#0f766e;padding:1px 6px;border-radius:4px;font-size:11px;white-space:nowrap;font-weight:600" title="Latest: 2026-11-12">🔄 NS · Updated Nov 2026</span></td><td class="num aeo">262</td><td class="num aeo">321</td><td class="num up">+59</td><td class="num">4</td><td class="num" style="color:var(--slate-5)">no</td></tr>
+<tr><td class="num">6</td><td><a href="https://gofreight.com/product/integrations" target="_blank">/product/integrations</a></td><td><span style="background:#e6f4f1;color:#0f766e;padding:1px 6px;border-radius:4px;font-size:11px;white-space:nowrap;font-weight:600" title="Latest: 2026-11-17">🔄 NS · Updated Nov 2026</span></td><td class="num aeo">287</td><td class="num aeo">330</td><td class="num up">+43</td><td class="num">8</td><td class="num" style="color:var(--slate-5)">no</td></tr>
+<tr><td class="num">7</td><td><a href="https://gofreight.com/blog/tms-software-guide" target="_blank">/blog/tms-software-guide</a></td><td><span style="background:#e6f4f1;color:#0f766e;padding:1px 6px;border-radius:4px;font-size:11px;white-space:nowrap;font-weight:600" title="Latest: 2026-11-12">🔄 NS · Updated Nov 2026</span></td><td class="num aeo">155</td><td class="num aeo">177</td><td class="num up">+22</td><td class="num">1</td><td class="num" style="color:var(--slate-5)">no</td></tr>
+<tr><td class="num">8</td><td><a href="https://gofreight.com/blog/freight-tracking-software-comparison" target="_blank">/blog/freight-tracking-software-comparison</a></td><td><span style="background:#e6f4f1;color:#0f766e;padding:1px 6px;border-radius:4px;font-size:11px;white-space:nowrap;font-weight:600" title="Latest: 2026-09-11">🔄 NS · Updated Sep 2026</span></td><td class="num aeo">152</td><td class="num aeo">174</td><td class="num up">+22</td><td class="num">4</td><td class="num" style="color:var(--slate-5)">no</td></tr>
+<tr><td class="num">9</td><td><a href="https://gofreight.com/blog/gofreight-reviews-testimonials" target="_blank">/blog/gofreight-reviews-testimonials</a></td><td><span style="background:#e6f4f1;color:#0f766e;padding:1px 6px;border-radius:4px;font-size:11px;white-space:nowrap;font-weight:600" title="Latest: 2026-05-14">🔄 NS · Updated May 2026</span></td><td class="num aeo">336</td><td class="num aeo">334</td><td class="num down">-2</td><td class="num">3</td><td class="num" style="color:var(--slate-5)">no</td></tr>
+<tr><td class="num">10</td><td><a href="https://gofreight.com/blog/gofreight-platform-overview" target="_blank">/blog/gofreight-platform-overview</a></td><td><span style="background:#e6f4f1;color:#0f766e;padding:1px 6px;border-radius:4px;font-size:11px;white-space:nowrap;font-weight:600" title="Latest: 2026-05-14">🔄 NS · Updated May 2026</span></td><td class="num aeo">550</td><td class="num aeo">546</td><td class="num down">-4</td><td class="num">16</td><td class="num" style="color:var(--slate-5)">no</td></tr>
+<tr><td class="num">11</td><td><a href="https://gofreight.com/blog/nvocc-software-top-solutions" target="_blank">/blog/nvocc-software-top-solutions</a></td><td><span style="background:#e6f4f1;color:#0f766e;padding:1px 6px;border-radius:4px;font-size:11px;white-space:nowrap;font-weight:600" title="Latest: 2026-11-12">🔄 NS · Updated Nov 2026</span></td><td class="num aeo">275</td><td class="num aeo">265</td><td class="num down">-10</td><td class="num">3</td><td class="num" style="color:var(--slate-5)">no</td></tr>
+<tr><td class="num">12</td><td><a href="https://gofreight.com/blog/gofreight-vs-magaya" target="_blank">/blog/gofreight-vs-magaya</a></td><td><span style="background:#e6f4f1;color:#0f766e;padding:1px 6px;border-radius:4px;font-size:11px;white-space:nowrap;font-weight:600" title="Latest: 2026-10-14">🔄 NS · Updated Oct 2026</span></td><td class="num aeo">257</td><td class="num aeo">225</td><td class="num down">-32</td><td class="num">2</td><td class="num" style="color:var(--slate-5)">no</td></tr>
+<tr><td class="num">13</td><td><a href="https://gofreight.com/blog/best-tms-software" target="_blank">/blog/best-tms-software</a></td><td><span style="background:#e6f4f1;color:#0f766e;padding:1px 6px;border-radius:4px;font-size:11px;white-space:nowrap;font-weight:600" title="Latest: 2026-10-14">🔄 NS · Updated Oct 2026</span></td><td class="num aeo">655</td><td class="num aeo">586</td><td class="num down">-69</td><td class="num">4</td><td class="num" style="color:var(--slate-5)">no</td></tr>
+<tr><td class="num">14</td><td><a href="https://gofreight.com/blog/cargowise-alternative" target="_blank">/blog/cargowise-alternative</a></td><td><span style="background:#e6f4f1;color:#0f766e;padding:1px 6px;border-radius:4px;font-size:11px;white-space:nowrap;font-weight:600" title="Latest: 2026-10-14">🔄 NS · Updated Oct 2026</span></td><td class="num aeo">268</td><td class="num aeo">181</td><td class="num down">-87</td><td class="num">12</td><td class="num" style="color:var(--slate-5)">no</td></tr>
+<tr><td class="num">15</td><td><a href="https://gofreight.com/blog/cargowise-vs-gofreight" target="_blank">/blog/cargowise-vs-gofreight</a></td><td><span style="background:#eafaf0;color:#15803d;padding:1px 6px;border-radius:4px;font-size:11px;white-space:nowrap;font-weight:600" title="Latest: 2025-12-29">🆕 NS · Created Dec 2025</span></td><td class="num aeo">314</td><td class="num aeo">216</td><td class="num down">-98</td><td class="num">7</td><td class="num" style="color:var(--slate-5)">no</td></tr>
+    </tbody></table>
+    <p class="note">The 15 pages with the most AI citations in November, ordered by the change vs October (biggest gainers first).</p>
+    <div class="takeaway-box"><b>Read: product pages and product led posts gain AI citations.</b> <a href="https://gofreight.com/blog/best-freight-management-software" target="_blank">Best freight management software</a> is again the most cited page (618 to 736). The <a href="https://gofreight.com/product/freight-billing-accounting" target="_blank">freight billing and accounting</a> product page (149 to 240), <a href="https://gofreight.com/blog/freight-management-software-api-capabilities" target="_blank">freight management software API capabilities</a> (111 to 204) and <a href="https://gofreight.com/blog/freight-forwarder-tech-stack" target="_blank">freight forwarder tech stack</a> (205 to 302) also grew strongly. The CargoWise comparison pages were cited less (<a href="https://gofreight.com/blog/cargowise-vs-gofreight" target="_blank">CargoWise vs GoFreight</a> 314 to 216, <a href="https://gofreight.com/blog/cargowise-alternative" target="_blank">CargoWise alternative</a> 268 to 181). Most of these pages get few Google clicks, which is why the click winners and the AI citation winners remain two different lists.</div>
+  </section>
+
+  <section>
+    <h2>Core Keyword Tracking: Commercial Cluster (US market, monthly average position, November vs October)</h2>
+    <p class="note" style="margin-bottom:8px;"><b>Canonical panel</b>: the 11 commercial cluster terms, kept fixed month over month. For each keyword and month we take the <b>main GoFreight page</b> (the page with the most US impressions for that keyword) and its <b>monthly average position</b>, so when Google switches from one GoFreight page to another the shift is visible. <b>Best position</b> is the best monthly average across any GoFreight page with at least 10 US impressions (hover for the page). Sitelinks shown under the homepage (company, pricing, why GoFreight) are left out. All positions are monthly averages, lower = better.</p>
+    <table class="t"><thead><tr><th>Core Keyword</th><th>Main page · October</th><th class="num">Oct avg pos (month)</th><th>Main page · November</th><th class="num">Nov avg pos (month)</th><th class="num">Δ Position</th><th class="num">Best position Oct → Nov</th><th>Summary</th></tr></thead><tbody>
+      <tr class=""><td><b>freight forwarding software</b></td><td><a href="https://gofreight.com/" target="_blank">gofreight.com/ (homepage)</a></td><td class="num">1.4</td><td><a href="https://gofreight.com/" target="_blank">gofreight.com/ (homepage)</a></td><td class="num">10.3</td><td class="num down">-8.9 ▼</td><td class="num" title="October: gofreight.com/ (homepage) · November: gofreight.com/ (homepage)">1.4 → 10.3</td><td>1.4 → 10.3 on the homepage</td></tr>
+<tr class=""><td><b>freight management software</b></td><td><a href="https://gofreight.com/" target="_blank">gofreight.com/ (homepage)</a></td><td class="num">4.8</td><td><a href="https://gofreight.com/" target="_blank">gofreight.com/ (homepage)</a></td><td class="num">8.9</td><td class="num down">-4.1 ▼</td><td class="num" title="October: gofreight.com/ (homepage) · November: gofreight.com/ (homepage)">4.8 → 8.9</td><td>4.8 → 8.9 on the homepage</td></tr>
+<tr class=""><td><b>freight management system</b></td><td><a href="https://gofreight.com/blog/best-freight-management-software" target="_blank">/blog/best-freight-management-software</a></td><td class="num">13.6</td><td><a href="https://gofreight.com/" target="_blank">gofreight.com/ (homepage)</a></td><td class="num">22.9</td><td class="num down">-9.3 ▼</td><td class="num" title="October: /blog/best-freight-management-software · November: gofreight.com/ (homepage)">13.6 → 22.9</td><td>13.6 → 22.9, shifted from the listicle to a GoFreight homepage</td></tr>
+<tr class=""><td><b>freight management system software</b></td><td><a href="https://gofreight.com/" target="_blank">gofreight.com/ (homepage)</a></td><td class="num">5.0</td><td><a href="https://gofreight.com/" target="_blank">gofreight.com/ (homepage)</a></td><td class="num">6.7</td><td class="num down">-1.7 ▼</td><td class="num" title="October: gofreight.com/ (homepage) · November: gofreight.com/ (homepage)">5.0 → 6.7</td><td>5.0 → 6.7 on the homepage</td></tr>
+<tr class=""><td><b>best freight forwarding software</b></td><td><a href="https://gofreight.com/" target="_blank">gofreight.com/ (homepage)</a></td><td class="num">4.3</td><td><a href="https://gofreight.com/" target="_blank">gofreight.com/ (homepage)</a></td><td class="num">21.7</td><td class="num down">-17.4 ▼</td><td class="num" title="October: gofreight.com/ (homepage) · November: /freight-forwarding-software">4.3 → 13.5</td><td>4.3 → 21.7 on the homepage</td></tr>
+<tr class="win-row"><td><b>best freight management software</b></td><td><a href="https://gofreight.com/blog/best-freight-management-software" target="_blank">/blog/best-freight-management-software</a></td><td class="num">16.2</td><td><a href="https://gofreight.com/blog/best-freight-management-software" target="_blank">/blog/best-freight-management-software</a></td><td class="num">11.3</td><td class="num up">+4.9 ▲</td><td class="num" title="October: /blog/best-freight-management-software · November: /blog/best-freight-customer-portal-software">16.2 → 7.4</td><td>16.2 → 11.3 on the listicle</td></tr>
+<tr class=""><td><b>air freight forwarding software</b></td><td><a href="https://gofreight.com/" target="_blank">gofreight.com/ (homepage)</a></td><td class="num">1.8</td><td><a href="https://gofreight.com/" target="_blank">gofreight.com/ (homepage)</a></td><td class="num">8.3</td><td class="num down">-6.5 ▼</td><td class="num" title="October: gofreight.com/ (homepage) · November: gofreight.com/ (homepage)">1.8 → 8.3</td><td>1.8 → 8.3 on the homepage</td></tr>
+<tr class=""><td><b>global freight management system</b></td><td><a href="https://gofreight.com/blog/cargo-management-software" target="_blank">/blog/cargo-management-software</a></td><td class="num">26.3</td><td><a href="https://gofreight.com/blog/cargo-management-software" target="_blank">/blog/cargo-management-software</a></td><td class="num">43.8</td><td class="num down">-17.5 ▼</td><td class="num" title="October: /blog/best-freight-management-software · November: gofreight.com/ (homepage)">14.2 → 36.7</td><td>26.3 → 43.8 on the blog post</td></tr>
+<tr class="win-row"><td><b>ocean freight management software</b></td><td><a href="https://gofreight.com/" target="_blank">gofreight.com/ (homepage)</a></td><td class="num">3.9</td><td><a href="https://gofreight.com/solutions/ocean-freight" target="_blank">/solutions/ocean-freight</a></td><td class="num">1.6</td><td class="num up">+2.3 ▲</td><td class="num" title="October: gofreight.com/ (homepage) · November: /solutions/ocean-freight">3.9 → 1.6</td><td>3.9 → 1.6, shifted from the homepage to a GoFreight solution page</td></tr>
+<tr class=""><td><b>sea freight management software</b></td><td><a href="https://gofreight.com/" target="_blank">gofreight.com/ (homepage)</a></td><td class="num">4.8</td><td><a href="https://gofreight.com/solutions/ocean-freight" target="_blank">/solutions/ocean-freight</a></td><td class="num">22.0</td><td class="num down">-17.2 ▼</td><td class="num" title="October: gofreight.com/ (homepage) · November: gofreight.com/ (homepage)">4.8 → 19.1</td><td>4.8 → 22.0, shifted from the homepage to a GoFreight solution page</td></tr>
+<tr class=""><td><b>container freight management system</b></td><td><a href="https://gofreight.com/blog/cargo-management-software" target="_blank">/blog/cargo-management-software</a></td><td class="num">10.2</td><td><a href="https://gofreight.com/" target="_blank">gofreight.com/ (homepage)</a></td><td class="num">15.1</td><td class="num down">-4.9 ▼</td><td class="num" title="October: /blog/cargo-management-software · November: gofreight.com/ (homepage)">10.2 → 15.1</td><td>10.2 → 15.1, shifted from the blog post to a GoFreight homepage</td></tr>
+    </tbody></table>
+    <div class="two-col" style="margin-top:10px;">
+      <div class="takeaway-box win"><b>✓ Improved (US, main page)</b><ul><li><b>“best freight management software”</b> 16.2 → 11.3 on the listicle</li><li><b>“ocean freight management software”</b> 3.9 → 1.6, shifted from the homepage to a GoFreight solution page</li></ul></div>
+      <div class="takeaway-box watch"><b>⚠ Watch (US, main page)</b><ul><li><b>“global freight management system”</b> 26.3 → 43.8 on the blog post</li><li><b>“best freight forwarding software”</b> 4.3 → 21.7 on the homepage</li><li><b>“sea freight management software”</b> 4.8 → 22.0, shifted from the homepage to a GoFreight solution page</li><li><b>“freight forwarder software”</b> 1.3 → 11.5 on the homepage</li><li><b>“freight tracking software”</b> 9.0 → 18.6 on the listicle</li></ul></div>
+    </div>
+    <div class="takeaway-box" style="margin-top:8px;"><b>Read: the homepage terms slipped after the late October redesign and fell further in the core update.</b> The homepage forwarding terms left the top 2: “freight forwarding software” <b>1.4 → 10.3</b>, “freight forwarder software” <b>1.3 → 11.5</b> and “air freight forwarding software” <b>1.8 → 8.3</b>. By period, “freight forwarding software” averaged <b>1.4</b> from 15 to 28 Oct, <b>3.4</b> from 29 Oct (the homepage redesign) to 9 Nov, <b>8.6</b> during the core update (10 to 23 Nov) and <b>14.2</b> from 24 Nov to 6 Dec. The live homepage, checked on 9 Dec, again shows a visible FAQ and keeps “Freight Forwarding Software” in its title. One gain: the <a href="https://gofreight.com/solutions/ocean-freight" target="_blank">ocean freight solution page</a>, updated on 3 Nov, is now the main page for “ocean freight management software” at <b>1.6</b> (the homepage was at 3.9 in October).</div>
+    <h3 style="margin-top:16px;">Emerging Keywords (candidate terms: CRM / TMS / tracking)</h3>
+    <table class="t"><thead><tr><th>Emerging Keyword</th><th>Main page · October</th><th class="num">Oct avg pos (month)</th><th>Main page · November</th><th class="num">Nov avg pos (month)</th><th class="num">Δ Position</th><th class="num">Best position Oct → Nov</th><th>Summary</th></tr></thead><tbody>
+      <tr class=""><td><b>freight forwarding crm</b></td><td><a href="https://gofreight.com/blog/best-logistics-crm-software" target="_blank">/blog/best-logistics-crm-software</a></td><td class="num">6.1</td><td><a href="https://gofreight.com/" target="_blank">gofreight.com/ (homepage)</a></td><td class="num">14.5</td><td class="num down">-8.4 ▼</td><td class="num" title="October: /blog/best-logistics-crm-software · November: /blog/best-logistics-crm-software">6.1 → 14.4</td><td>6.1 → 14.5, shifted from the listicle to a GoFreight homepage</td></tr>
+<tr class=""><td><b>logistics crm software</b></td><td><a href="https://gofreight.com/blog/best-logistics-crm-software" target="_blank">/blog/best-logistics-crm-software</a></td><td class="num">12.7</td><td><a href="https://gofreight.com/blog/best-logistics-crm-software" target="_blank">/blog/best-logistics-crm-software</a></td><td class="num">20.5</td><td class="num down">-7.8 ▼</td><td class="num" title="October: /blog/general/customer-relationship-manageme… · November: /blog/general/customer-relationship-manageme…">9.4 → 13.3</td><td>12.7 → 20.5 on the listicle</td></tr>
+<tr class=""><td><b>best tms software</b></td><td><a href="https://gofreight.com/blog/best-tms-small-business" target="_blank">/blog/best-tms-small-business</a></td><td class="num">12.0</td><td><a href="https://gofreight.com/blog/best-tms-small-business" target="_blank">/blog/best-tms-small-business</a></td><td class="num">18.7</td><td class="num down">-6.7 ▼</td><td class="num" title="October: /blog/tms-software-guide · November: /blog/best-tms-small-business">3.6 → 18.7</td><td>12.0 → 18.7 on the listicle</td></tr>
+<tr class=""><td><b>freight forwarder software</b></td><td><a href="https://gofreight.com/" target="_blank">gofreight.com/ (homepage)</a></td><td class="num">1.3</td><td><a href="https://gofreight.com/" target="_blank">gofreight.com/ (homepage)</a></td><td class="num">11.5</td><td class="num down">-10.2 ▼</td><td class="num" title="October: gofreight.com/ (homepage) · November: gofreight.com/ (homepage)">1.3 → 11.5</td><td>1.3 → 11.5 on the homepage</td></tr>
+<tr class=""><td><b>freight software</b></td><td><a href="https://gofreight.com/" target="_blank">gofreight.com/ (homepage)</a></td><td class="num">1.6</td><td><a href="https://gofreight.com/" target="_blank">gofreight.com/ (homepage)</a></td><td class="num">4.7</td><td class="num down">-3.1 ▼</td><td class="num" title="October: gofreight.com/ (homepage) · November: gofreight.com/ (homepage)">1.6 → 4.7</td><td>1.6 → 4.7 on the homepage</td></tr>
+<tr class=""><td><b>freight tracking software</b></td><td><a href="https://gofreight.com/blog/freight-tracking-software-comparison" target="_blank">/blog/freight-tracking-software-comparison</a></td><td class="num">9.0</td><td><a href="https://gofreight.com/blog/freight-tracking-software-comparison" target="_blank">/blog/freight-tracking-software-comparison</a></td><td class="num">18.6</td><td class="num down">-9.6 ▼</td><td class="num" title="October: /blog/freight-tracking-software-comparison · November: /blog/freight-tracking-software-comparison">9.0 → 18.6</td><td>9.0 → 18.6 on the listicle</td></tr>
+    </tbody></table>
+    <p class="note">Tracked alongside the canonical panel with the same main page and monthly average method.</p>
+  </section>
+
+  <section>
+    <h2>AI Traffic Deep Dive: ChatGPT Has Its Best Month, Pricing Becomes a Landing Page</h2>
+    <p class="note" style="margin-bottom:8px;">AI referred sessions went from 585 (October) to 661 (November), <b>+13.0%</b>. This section shows <b>which engines and which pages</b> moved. The source table sums sessions per AI source, so its total can differ by a few sessions from the monthly total.</p>
+    <div class="two-col" style="align-items:start;">
+      <div>
+        <table class="t"><thead>
+          <tr><th>AI Source</th><th class="num">October</th><th class="num">November</th><th class="num">Δ</th></tr>
+        </thead><tbody>
+          <tr class="win-row"><td><b>ChatGPT</b></td><td class="num">391</td><td class="num">523</td><td class="num up">+132</td></tr>
+<tr class=""><td><b>Gemini</b></td><td class="num">134</td><td class="num">115</td><td class="num down">-19</td></tr>
+<tr class=""><td><b>Claude</b></td><td class="num">14</td><td class="num">6</td><td class="num down">-8</td></tr>
+<tr class=""><td><b>Perplexity</b></td><td class="num">30</td><td class="num">11</td><td class="num down">-19</td></tr>
+<tr class=""><td><b>Copilot</b></td><td class="num">14</td><td class="num">1</td><td class="num down">-13</td></tr>
+<tr class="subtotal"><td>TOTAL AI sessions</td><td class="num">583</td><td class="num">656</td><td class="num up">+73</td></tr>
+        </tbody></table>
+        <div class="takeaway-box win" style="margin-top:8px;"><b>ChatGPT is back and above its September high.</b> ChatGPT sessions went from 391 to <b>523</b>, above September's 501, after the October tracking gap (8 to 15 Oct, when ChatGPT links lost their source tag) was fixed. Gemini (134 to 115), Perplexity, Claude and Copilot were lower; ChatGPT now brings about 79% of all AI sessions.</div>
+      </div>
+      <div>
+        <table class="t"><thead>
+          <tr><th>ChatGPT landing pages that gained sessions</th><th class="num">October</th><th class="num">November</th><th class="num">Δ</th></tr>
+        </thead><tbody>
+          <tr class="win-row"><td><a href="https://gofreight.com/pricing" target="_blank">/pricing</a></td><td class="num">5</td><td class="num">44</td><td class="num up">+39</td></tr>
+<tr class="win-row"><td><a href="https://gofreight.com/" target="_blank">/</a></td><td class="num">92</td><td class="num">115</td><td class="num up">+23</td></tr>
+<tr class="win-row"><td>(not set / unattributed)</td><td class="num">53</td><td class="num">73</td><td class="num up">+20</td></tr>
+<tr class="win-row"><td><a href="https://gofreight.com/product/rate-management-quoting" target="_blank">/product/rate-management-quoting</a></td><td class="num">6</td><td class="num">18</td><td class="num up">+12</td></tr>
+<tr class="win-row"><td><a href="https://gofreight.com/knowledge" target="_blank">/knowledge</a></td><td class="num">5</td><td class="num">15</td><td class="num up">+10</td></tr>
+<tr class="win-row"><td><a href="https://gofreight.com/blog/freight-forwarding-business-development" target="_blank">/blog/freight-forwarding-business-development</a></td><td class="num">2</td><td class="num">11</td><td class="num up">+9</td></tr>
+        </tbody></table>
+        <table class="t" style="margin-top:10px;"><thead>
+          <tr><th>ChatGPT landing pages that lost sessions</th><th class="num">October</th><th class="num">November</th><th class="num">Δ</th></tr>
+        </thead><tbody>
+          <tr><td><a href="https://gofreight.com/blog/education/5-sales-strategies-for-freight-forwarding-company.html" target="_blank">/blog/education/5-sales-strategies-for-freight-forwardin…</a></td><td class="num">11</td><td class="num">4</td><td class="num down">-7</td></tr>
+<tr><td><a href="https://gofreight.com/blog/education/10-best-books-on-freight-forwarding-to-read.html" target="_blank">/blog/education/10-best-books-on-freight-forwarding-to-r…</a></td><td class="num">7</td><td class="num">0</td><td class="num down">-7</td></tr>
+<tr><td><a href="https://gofreight.com/blog/education/what-is-the-profit-margin-for-freight-forwarders.html" target="_blank">/blog/education/what-is-the-profit-margin-for-freight-fo…</a></td><td class="num">9</td><td class="num">3</td><td class="num down">-6</td></tr>
+<tr><td><a href="https://gofreight.com/product/shipment-tracking-operations" target="_blank">/product/shipment-tracking-operations</a></td><td class="num">9</td><td class="num">4</td><td class="num down">-5</td></tr>
+<tr><td><a href="https://gofreight.com/blog/best-tms-small-business" target="_blank">/blog/best-tms-small-business</a></td><td class="num">5</td><td class="num">0</td><td class="num down">-5</td></tr>
+<tr><td><a href="https://gofreight.com/knowledge/which-user-permissions-can-be-customized-in-gofreight" target="_blank">/knowledge/which-user-permissions-can-be-customized-in-g…</a></td><td class="num">4</td><td class="num">0</td><td class="num down">-4</td></tr>
+<tr><td><a href="https://gofreight.com/company" target="_blank">/company</a></td><td class="num">6</td><td class="num">3</td><td class="num down">-3</td></tr>
+<tr><td><a href="https://gofreight.com/knowledge/how-to-create-a-new-air-export-shipment-for-e-awb" target="_blank">/knowledge/how-to-create-a-new-air-export-shipment-for-e…</a></td><td class="num">4</td><td class="num">1</td><td class="num down">-3</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+    <div class="takeaway-box" style="margin-top:10px;"><b>Where ChatGPT visits landed: closer to buying.</b> The <a href="https://gofreight.com/pricing" target="_blank">pricing page</a> went from 5 to <b>44</b> ChatGPT sessions and the <a href="https://gofreight.com/product/rate-management-quoting" target="_blank">rate management and quoting</a> product page from 6 to 18; the homepage stayed the main ChatGPT landing page (92 to 115). Help center articles (customer prepayments, quotations) also gained, a sign that GoFreight users ask ChatGPT how to answers. The pages that lost sessions are scattered older blog posts with a handful of visits each.</div>
+  </section>
+
+  <section>
+    <h2>AEO Metrics: Month over Month</h2>
+    <table class="t"><thead>
+      <tr><th>Metric</th><th class="num">October 2026</th><th class="num">November 2026</th><th class="num">Change</th><th>Source</th></tr>
+    </thead><tbody>
+      <tr><td>AI Platform Sessions (GA4)</td><td class="num">585</td><td class="num">661</td><td class="num up">+13.0%</td><td>GA4 direct</td></tr>
+<tr><td>AI Visibility (non brand)</td><td class="num">37.7%</td><td class="num">41.1%</td><td class="num up">+3.4 pts</td><td>WorkDuo</td></tr>
+<tr><td>GoFreight Pages Cited by AI (all properties)</td><td class="num">276</td><td class="num">258</td><td class="num down">-18</td><td>WorkDuo citations</td></tr>
+<tr><td>Total AI Citations of GoFreight Pages</td><td class="num">10,165</td><td class="num">10,602</td><td class="num up">+4.3%</td><td>WorkDuo citations</td></tr>
+    </tbody></table>
+    <p class="note">AI Platform Sessions from GA4 direct (property 373075091). AI Visibility (non brand) from the WorkDuo API. Pages Cited / Total Citations recounted from the WorkDuo API (occurrence count, 28 non brand + 11 branded prompt panel, project cmhk59aw9001mlo33c3t8n3rj).</p>
+    <div class="takeaway-box win"><b>AEO performance: AI answers name GoFreight more often, even in the core update month.</b>
+      <ul>
+        <li><b>Non brand AI visibility rose +3.4 pts</b> (37.7% to 41.1%). The tracked questions are mostly about choosing freight software; the losses in Google Search were on shipper education pages.</li>
+        <li><b>AI citations grew +4.3%</b> (10,165 to 10,602) on about the same number of answers (4,689 to 4,642). Fewer distinct pages were cited (276 to 258); the product pages gained (669 to 824).</li>
+        <li><b>AI Platform Sessions +13.0%</b> (585 to 661, GA4 direct), the best month of 2026, led by ChatGPT.</li>
+      </ul>
+    </div>
+    <div class="takeaway-box watch"><b>Watch: the pages refreshed for AI citations (November #17 to #23) are mixed so far.</b> Together they went from 1,030 to 1,056 citations: the <a href="https://gofreight.com/blog/solution/blog-customer-portal.html" target="_blank">customer portal guide</a> (262 to 321), <a href="https://gofreight.com/blog/tms-software-guide" target="_blank">TMS software guide</a> (155 to 177) and <a href="https://gofreight.com/glossary/what-is-tms" target="_blank">what is TMS</a> (40 to 58) gained, while <a href="https://gofreight.com/blog/best-logistics-crm-software" target="_blank">logistics CRM</a> (78 to 47) and <a href="https://gofreight.com/blog/best-customs-brokerage-software" target="_blank">customs brokerage software</a> (68 to 34, live only from 27 Nov) are lower. November counts only two to three weeks after the refresh; we read them again in December.</div>
+  </section>
+
+  <footer>
+    Sources: GSC (sc-domain:gofreight.com, date dimension for totals; page dimension for page/subfolder; page filter = gofreight.com, subdomains excluded; US market core keywords filtered country = usa, main page per keyword) · WorkDuo project cmhk59aw9001mlo33c3t8n3rj (28 non brand prompts for visibility; all prompt citations occurrence recounted from /responses API) · GA4 property 373075091 (AI referral sessions + source / landing page analysis) · Core update windows and page types from the NovaStacks core update analysis of 30 Nov 2026 (GSC, Ahrefs US results pages) · GSC Performance exports, generative AI features (downloaded 2026-12-09) · Generated 2026-12-09
+  </footer>
+</div>
+
+<script>
+const fmt = (n) => n===null?'n/a':n.toLocaleString();
+const weekLabels = ["Jan 5","Jan 12","Jan 19","Jan 26","Feb 2","Feb 9","Feb 16","Feb 23","Mar 2","Mar 9","Mar 16","Mar 23","Mar 30","Apr 6","Apr 13","Apr 20","Apr 27","May 4","May 11","May 18","May 25","Jun 1","Jun 8","Jun 15","Jun 22","Jun 29","Jul 6","Jul 13","Jul 20","Jul 27","Aug 3","Aug 10","Aug 17","Aug 24","Aug 31","Sep 7","Sep 14","Sep 21","Sep 28","Oct 5","Oct 12","Oct 19","Oct 26","Nov 2","Nov 9","Nov 16","Nov 23"];
+const clicks   = [459,496,672,816,909,967,940,1130,1102,1047,1047,1028,795,718,755,674,804,762,817,879,948,1104,1138,994,1172,993,1213,1487,1613,1680,1702,1684,1779,1980,1980,2027,2107,2181,1991,1793,1847,1971,2117,2200,1753,1204,972];
+const nbClicks = [175,218,417,544,664,730,728,825,806,750,782,748,533,449,456,441,524,468,564,630,717,824,800,747,909,780,971,1249,1342,1396,1452,1435,1529,1705,1708,1774,1817,1955,1772,1565,1617,1725,1895,1963,1527,1043,856];
+const chatGpt    = [8.33,5.71,7.14,5.71,9.29,10.71,10.0,15.0,17.14,17.14,13.57,15.71,15.0,13.57,17.86,14.29,13.57,14.29,16.43,12.14,27.14,18.9,12.8,9.2,14.8,21.4,20.4,23.0,17.9,14.3,15.8,25.5,26.0,33.7,34.7,35.2,36.2,31.6,35.7,33.7,39.3,37.2,40.8,39.3,40.8,44.9,48.5];
+const perplexity = [11.67,10.71,7.14,13.57,20.71,22.86,19.29,25.0,26.43,21.43,23.57,22.86,22.86,29.29,25.71,26.43,27.86,29.29,32.14,21.43,18.57,18.3,19.4,17.3,28.6,30.0,32.1,32.1,32.1,26.8,24.5,29.6,34.2,39.3,35.7,37.2,38.8,37.8,38.3,36.7,36.7,41.8,45.4,42.9,44.4,43.9,42.9];
+const googleAi   = [16.67,14.29,16.54,21.26,21.71,25.0,25.2,30.71,20.77,27.87,26.67,29.75,27.42,27.87,25.2,28.12,30.95,31.5,33.33,29.2,36.61,39.1,36.8,36.4,37.0,39.7,41.3,39.8,38.7,21.4,24.3,19.5,24.6,40.9,30.2,35.8,28.4,30.9,40.1,38.3,37.2,31.4,34.5,34.2,38.6,37.0,42.1];
+const aiSessions = [14,27,39,42,49,53,43,35,39,47,59,75,51,58,53,47,64,79,102,138,136,132,101,95,115,98,90,77,67,112,107,128,175,128,143,140,189,124,151,147,112,129,145,156,174,143,141];
+
+new Chart(document.getElementById('chart1'), { type:'line', data:{ labels:weekLabels, datasets:[
+  {label:'Total clicks', data:clicks, borderColor:'#94a3b8', backgroundColor:'rgba(148,163,184,0.08)', borderWidth:2, borderDash:[4,3], tension:0.25, fill:false, pointRadius:2, pointBackgroundColor:'#94a3b8'},
+  {label:'Non brand clicks', data:nbClicks, borderColor:'#017d8e', backgroundColor:'rgba(1,125,142,0.12)', borderWidth:2.8, tension:0.25, fill:true, pointRadius:2.5, pointBackgroundColor:'#017d8e'}
+]}, options:{responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom',labels:{font:{size:10},boxWidth:14,padding:6}}, tooltip:{callbacks:{label:(c)=>`${c.dataset.label}: ${fmt(c.parsed.y)}`}}}, scales:{y:{beginAtZero:true,ticks:{font:{size:10},callback:(v)=>v.toLocaleString()},grid:{color:'#f1f5f9'}}, x:{ticks:{font:{size:10},maxRotation:0,autoSkip:true,maxTicksLimit:8},grid:{display:false}}}}});
+
+new Chart(document.getElementById('chart2'), { type:'line', data:{ labels:weekLabels, datasets:[
+  {label:'Google AI Overview', data:googleAi, borderColor:'#0891b2', backgroundColor:'rgba(8,145,178,0.08)', borderWidth:2.2, tension:0.3, pointRadius:1.8},
+  {label:'Perplexity', data:perplexity, borderColor:'#16a34a', backgroundColor:'rgba(22,163,74,0.08)', borderWidth:2.2, tension:0.3, pointRadius:1.8},
+  {label:'ChatGPT', data:chatGpt, borderColor:'#d97706', backgroundColor:'rgba(217,119,6,0.08)', borderWidth:2.2, tension:0.3, pointRadius:1.8}
+]}, options:{responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom',labels:{font:{size:10},boxWidth:10,padding:6}}, tooltip:{callbacks:{label:(c)=>`${c.dataset.label}: ${c.parsed.y.toFixed(1)}%`}}}, scales:{y:{beginAtZero:true,max:50,ticks:{font:{size:10},callback:(v)=>v+'%'},grid:{color:'#f1f5f9'}}, x:{ticks:{font:{size:10},maxRotation:0,autoSkip:true,maxTicksLimit:8},grid:{display:false}}}}});
+
+new Chart(document.getElementById('chart3'), { type:'line', data:{ labels:weekLabels, datasets:[
+  {label:'AI sessions', data:aiSessions, borderColor:'#7c3aed', backgroundColor:'rgba(124,58,237,0.15)', borderWidth:2.5, tension:0.3, fill:true, pointRadius:2.5, pointBackgroundColor:'#7c3aed', spanGaps:false}
+]}, options:{responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}, tooltip:{callbacks:{label:(c)=>`${c.parsed.y} AI sessions`}}}, scales:{y:{beginAtZero:true,suggestedMax:150,ticks:{stepSize:25,font:{size:10}},grid:{color:'#f1f5f9'}}, x:{ticks:{font:{size:10},maxRotation:0,autoSkip:true,maxTicksLimit:8},grid:{display:false}}}}});
+new Chart(document.getElementById('chart4'), { type:'bar', data:{ labels:["Sep 7","Sep 14","Sep 21","Sep 28","Oct 5","Oct 12","Oct 19","Oct 26","Nov 2","Nov 9","Nov 16","Nov 23"], datasets:[
+  {label:'Inside AI features', data:[76619,86680,96275,103987,112225,118739,128483,150861,145867,120701,79358,62369], backgroundColor:'#017d8e', stack:'s'},
+  {label:'Outside AI features', data:[282431,245804,212247,206887,240672,255483,301280,284484,280923,290325,183001,222236], backgroundColor:'#cbd5e1', stack:'s'}
+]}, options:{responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom',labels:{font:{size:10},boxWidth:10,padding:6}}, tooltip:{callbacks:{label:(c)=>`${c.dataset.label}: ${c.parsed.y.toLocaleString()}`}}}, scales:{y:{stacked:true,beginAtZero:true,ticks:{font:{size:10},callback:(v)=>(v/1000)+'k'},grid:{color:'#f1f5f9'}}, x:{stacked:true,ticks:{font:{size:10},maxRotation:0,autoSkip:true,maxTicksLimit:7},grid:{display:false}}}}});
+</script>
+</body>
+</html>

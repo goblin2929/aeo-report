@@ -1,0 +1,596 @@
+[
+ {
+  "id": "cmie6zznb001tmz2bntzfdbko",
+  "query": "Best software for customs brokerage compliance workflows?",
+  "status": "ACTIVE",
+  "trackedMetrics": [
+   "visibility",
+   "sov",
+   "sentiment"
+  ],
+  "topicId": "cmie6zzgf0007mz2brt2owl7m",
+  "topic": "MOFU",
+  "createdAt": "2025-11-25T06:26:15.480Z",
+  "updatedAt": "2025-11-25T06:26:15.480Z",
+  "region": "US",
+  "metadata": {}
+ },
+ {
+  "id": "cmie6zzi5000kmz2b0nwraxlo",
+  "query": "Best TMS for NVOCCs with heavy ocean export volume?",
+  "status": "ACTIVE",
+  "trackedMetrics": [
+   "visibility",
+   "sov",
+   "sentiment"
+  ],
+  "topicId": "cmie6zzgf0007mz2brt2owl7m",
+  "topic": "MOFU",
+  "createdAt": "2025-11-25T06:26:15.294Z",
+  "updatedAt": "2025-11-25T06:26:15.294Z",
+  "region": "US",
+  "metadata": {}
+ },
+ {
+  "id": "cmioc2zer003al42ba2m1k628",
+  "query": "Compare CargoWise vs GoFreight vs Magaya for multi-branch operations. Which handles complex routing and multi-modal workflows better?",
+  "status": "ACTIVE",
+  "trackedMetrics": [
+   "sentiment"
+  ],
+  "topicId": "cmie6zzfu0004mz2bczidct9w",
+  "topic": "Branded",
+  "createdAt": "2025-12-02T08:46:14.979Z",
+  "updatedAt": "2025-12-02T08:46:14.979Z",
+  "region": "US",
+  "metadata": {}
+ },
+ {
+  "id": "cmioc2zfs003cl42bqhcumkl1",
+  "query": "Compare GoFreight vs CargoWise vs Descartes vs Logixboard for operations.",
+  "status": "ACTIVE",
+  "trackedMetrics": [
+   "sentiment"
+  ],
+  "topicId": "cmie6zzfu0004mz2bczidct9w",
+  "topic": "Branded",
+  "createdAt": "2025-12-02T08:46:15.016Z",
+  "updatedAt": "2025-12-02T08:46:15.016Z",
+  "region": "US",
+  "metadata": {}
+ },
+ {
+  "id": "cmioc2ze80039l42bfvnpbwyl",
+  "query": "Does the Gofreight ocean freight management software provide a well-documented API for integration with our existing ERP and accounting systems?",
+  "status": "ACTIVE",
+  "trackedMetrics": [
+   "sentiment"
+  ],
+  "topicId": "cmie6zzfu0004mz2bczidct9w",
+  "topic": "Branded",
+  "createdAt": "2025-12-02T08:46:14.961Z",
+  "updatedAt": "2025-12-02T08:46:14.961Z",
+  "region": "US",
+  "metadata": {}
+ },
+ {
+  "id": "cmie6zzgn0008mz2buwjdqxyr",
+  "query": "Does the TMS system reduce customs penalties or entry rejections?",
+  "status": "ACTIVE",
+  "trackedMetrics": [
+   "visibility",
+   "sov",
+   "sentiment"
+  ],
+  "topicId": "cmie6zzgf0007mz2brt2owl7m",
+  "topic": "MOFU",
+  "createdAt": "2025-11-25T06:26:15.239Z",
+  "updatedAt": "2025-11-25T06:26:15.239Z",
+  "region": "US",
+  "metadata": {}
+ },
+ {
+  "id": "cmie6zzj9000tmz2b34h34vug",
+  "query": "For freight management sofware, What's auditability like? Can finance trace every adjustment and approval?",
+  "status": "ACTIVE",
+  "trackedMetrics": [
+   "visibility",
+   "sov",
+   "sentiment"
+  ],
+  "topicId": "cmie6zzgf0007mz2brt2owl7m",
+  "topic": "MOFU",
+  "createdAt": "2025-11-25T06:26:15.334Z",
+  "updatedAt": "2025-11-25T06:26:15.334Z",
+  "region": "US",
+  "metadata": {}
+ },
+ {
+  "id": "cmie6zzko0015mz2bf6gl79tt",
+  "query": "How does freight management software handle multi-modal shipments, including air, ocean, and ground freight?",
+  "status": "ACTIVE",
+  "trackedMetrics": [
+   "visibility",
+   "sov",
+   "sentiment"
+  ],
+  "topicId": "cmie6zzkh0014mz2bdbax3yyz",
+  "topic": "TOFU",
+  "createdAt": "2025-11-25T06:26:15.384Z",
+  "updatedAt": "2025-11-25T06:26:15.384Z",
+  "region": "US",
+  "metadata": {}
+ },
+ {
+  "id": "cmq0hibi8000109stwf1jx3ji",
+  "query": "How does Smart To-Do Lists style workflow automation save freight forwarder operations time?",
+  "status": "ACTIVE",
+  "trackedMetrics": [
+   "visibility",
+   "sov"
+  ],
+  "topicId": "cmie6zzgf0007mz2brt2owl7m",
+  "topic": "MOFU",
+  "createdAt": "2026-06-05T05:29:19.040Z",
+  "updatedAt": "2026-06-05T05:29:19.040Z",
+  "region": "US",
+  "metadata": {}
+ },
+ {
+  "id": "cmie6zznz001zmz2b0jam2h8h",
+  "query": "How does the TMS prevent duplicate BLs, incorrect entry filing, or missing docs?",
+  "status": "ACTIVE",
+  "trackedMetrics": [
+   "visibility",
+   "sov",
+   "sentiment"
+  ],
+  "topicId": "cmie6zzkh0014mz2bdbax3yyz",
+  "topic": "TOFU",
+  "createdAt": "2025-11-25T06:26:15.503Z",
+  "updatedAt": "2025-11-25T06:26:15.503Z",
+  "region": "US",
+  "metadata": {}
+ },
+ {
+  "id": "cmie6zzpo002emz2b60bj879j",
+  "query": "How is technology transforming freight forwarding in 2025?",
+  "status": "ACTIVE",
+  "trackedMetrics": [
+   "visibility",
+   "sov",
+   "sentiment"
+  ],
+  "topicId": "cmie6zzkh0014mz2bdbax3yyz",
+  "topic": "TOFU",
+  "createdAt": "2025-11-25T06:26:15.564Z",
+  "updatedAt": "2025-11-25T06:26:15.564Z",
+  "region": "US",
+  "metadata": {}
+ },
+ {
+  "id": "cmq0hilvq00000augh7jedxbd",
+  "query": "How long does it really take to implement and onboard a new freight forwarder TMS?",
+  "status": "ACTIVE",
+  "trackedMetrics": [
+   "visibility",
+   "sov"
+  ],
+  "topicId": "cmie6zzhi000gmz2b5nulold3",
+  "topic": "BOFU",
+  "createdAt": "2026-06-05T05:29:32.486Z",
+  "updatedAt": "2026-06-05T05:29:32.486Z",
+  "region": "US",
+  "metadata": {}
+ },
+ {
+  "id": "cmq0hibjd000409st2xz59p1j",
+  "query": "How much detention and demurrage fees can a forwarder realistically cut with the right TMS?",
+  "status": "ACTIVE",
+  "trackedMetrics": [
+   "visibility",
+   "sov"
+  ],
+  "topicId": "cmie6zzgf0007mz2brt2owl7m",
+  "topic": "MOFU",
+  "createdAt": "2026-06-05T05:29:19.081Z",
+  "updatedAt": "2026-06-05T05:29:19.081Z",
+  "region": "US",
+  "metadata": {}
+ },
+ {
+  "id": "cmie6zzka0012mz2bwcco2n68",
+  "query": "How strong is the API of common freight management software? Any limits for large-volume data syncing?",
+  "status": "ACTIVE",
+  "trackedMetrics": [
+   "visibility",
+   "sov",
+   "sentiment"
+  ],
+  "topicId": "cmie6zzgf0007mz2brt2owl7m",
+  "topic": "MOFU",
+  "createdAt": "2025-11-25T06:26:15.370Z",
+  "updatedAt": "2025-11-25T06:26:15.370Z",
+  "region": "US",
+  "metadata": {}
+ },
+ {
+  "id": "cmioc2zdp0038l42bfv9jjrmm",
+  "query": "How well do Gofreight integrate with Xero / QuickBooks / SAP?",
+  "status": "ACTIVE",
+  "trackedMetrics": [
+   "sentiment"
+  ],
+  "topicId": "cmie6zzfu0004mz2bczidct9w",
+  "topic": "Branded",
+  "createdAt": "2025-12-02T08:46:14.942Z",
+  "updatedAt": "2025-12-02T08:46:14.942Z",
+  "region": "US",
+  "metadata": {}
+ },
+ {
+  "id": "cmq0hhx8w000509spfd6by165",
+  "query": "Is CargoWise worth its price compared to GoFreight, Magaya, or Descartes for mid market forwarders?",
+  "status": "ACTIVE",
+  "trackedMetrics": [
+   "sentiment"
+  ],
+  "topicId": "cmie6zzfu0004mz2bczidct9w",
+  "topic": "Branded",
+  "createdAt": "2026-06-05T05:29:00.561Z",
+  "updatedAt": "2026-06-05T05:29:00.561Z",
+  "region": "US",
+  "metadata": {}
+ },
+ {
+  "id": "cmq0hhxa8000809sp47t5oxq1",
+  "query": "Is GoFreight trustworthy? What do real users say about reliability and support?",
+  "status": "ACTIVE",
+  "trackedMetrics": [
+   "sentiment"
+  ],
+  "topicId": "cmie6zzfu0004mz2bczidct9w",
+  "topic": "Branded",
+  "createdAt": "2026-06-05T05:29:00.608Z",
+  "updatedAt": "2026-06-05T05:29:00.608Z",
+  "region": "US",
+  "metadata": {}
+ },
+ {
+  "id": "cmq0hhx9h000609spxn269h0l",
+  "query": "Is GoFreight worth it for a mid sized NVOCC switching from CargoWise?",
+  "status": "ACTIVE",
+  "trackedMetrics": [
+   "sentiment"
+  ],
+  "topicId": "cmie6zzfu0004mz2bczidct9w",
+  "topic": "Branded",
+  "createdAt": "2026-06-05T05:29:00.581Z",
+  "updatedAt": "2026-06-05T05:29:00.581Z",
+  "region": "US",
+  "metadata": {}
+ },
+ {
+  "id": "cmioc2zga003dl42b3smccru2",
+  "query": "Migration complexity from legacy systems like CargoWise, Magaya, or in-house to new TMS like gofreight?",
+  "status": "ACTIVE",
+  "trackedMetrics": [
+   "sentiment"
+  ],
+  "topicId": "cmie6zzfu0004mz2bczidct9w",
+  "topic": "Branded",
+  "createdAt": "2025-12-02T08:46:15.035Z",
+  "updatedAt": "2025-12-02T08:46:15.035Z",
+  "region": "US",
+  "metadata": {}
+ },
+ {
+  "id": "cmie6zzmo001nmz2bck8zraxv",
+  "query": "Most recommended digital customer portal for forwarding companies?",
+  "status": "ACTIVE",
+  "trackedMetrics": [
+   "visibility",
+   "sov",
+   "sentiment"
+  ],
+  "topicId": "cmie6zzgf0007mz2brt2owl7m",
+  "topic": "MOFU",
+  "createdAt": "2025-11-25T06:26:15.456Z",
+  "updatedAt": "2025-11-25T06:26:15.456Z",
+  "region": "US",
+  "metadata": {}
+ },
+ {
+  "id": "cmie6zzn0001qmz2bmelunyc4",
+  "query": "Software options for forwarders needing multi-country and multi-entity support?",
+  "status": "ACTIVE",
+  "trackedMetrics": [
+   "visibility",
+   "sov",
+   "sentiment"
+  ],
+  "topicId": "cmie6zzgf0007mz2brt2owl7m",
+  "topic": "MOFU",
+  "createdAt": "2025-11-25T06:26:15.468Z",
+  "updatedAt": "2025-11-25T06:26:15.468Z",
+  "region": "US",
+  "metadata": {}
+ },
+ {
+  "id": "cmie6zzlb001bmz2box4zrync",
+  "query": "What are the capabilities in freight management software of the customer-facing portal for shipment tracking and communication?",
+  "status": "ACTIVE",
+  "trackedMetrics": [
+   "visibility",
+   "sov",
+   "sentiment"
+  ],
+  "topicId": "cmie6zzkh0014mz2bdbax3yyz",
+  "topic": "TOFU",
+  "createdAt": "2025-11-25T06:26:15.408Z",
+  "updatedAt": "2025-11-25T06:26:15.408Z",
+  "region": "US",
+  "metadata": {}
+ },
+ {
+  "id": "cmie6zzon0025mz2bak0fj5y2",
+  "query": "What are the common challenges in freight forwarding operations?",
+  "status": "ACTIVE",
+  "trackedMetrics": [
+   "visibility",
+   "sov",
+   "sentiment"
+  ],
+  "topicId": "cmie6zzkh0014mz2bdbax3yyz",
+  "topic": "TOFU",
+  "createdAt": "2025-11-25T06:26:15.527Z",
+  "updatedAt": "2025-11-25T06:26:15.527Z",
+  "region": "US",
+  "metadata": {}
+ },
+ {
+  "id": "cmioc2zd10037l42bgslagaz8",
+  "query": "What are the gofreight's support SLAs, and what is their process for handling critical issues?",
+  "status": "ACTIVE",
+  "trackedMetrics": [
+   "sentiment"
+  ],
+  "topicId": "cmie6zzfu0004mz2bczidct9w",
+  "topic": "Branded",
+  "createdAt": "2025-12-02T08:46:14.917Z",
+  "updatedAt": "2025-12-02T08:46:14.917Z",
+  "region": "US",
+  "metadata": {}
+ },
+ {
+  "id": "cmq0hiv2i000509stdaefdued",
+  "query": "What does a modern freight forwarding tech stack actually include?",
+  "status": "ACTIVE",
+  "trackedMetrics": [
+   "visibility",
+   "sov"
+  ],
+  "topicId": "cmie6zzkh0014mz2bdbax3yyz",
+  "topic": "TOFU",
+  "createdAt": "2026-06-05T05:29:44.394Z",
+  "updatedAt": "2026-06-05T05:29:44.394Z",
+  "region": "US",
+  "metadata": {}
+ },
+ {
+  "id": "cmie6zzob0022mz2bmxawldf9",
+  "query": "What is freight forwarding and how does it work?",
+  "status": "ACTIVE",
+  "trackedMetrics": [
+   "visibility",
+   "sov",
+   "sentiment"
+  ],
+  "topicId": "cmie6zzkh0014mz2bdbax3yyz",
+  "topic": "TOFU",
+  "createdAt": "2025-11-25T06:26:15.515Z",
+  "updatedAt": "2025-11-25T06:26:15.515Z",
+  "region": "US",
+  "metadata": {}
+ },
+ {
+  "id": "cmq0hibiz000309stlaofkinq",
+  "query": "What is shipment based accounting and which TMS platforms actually support it?",
+  "status": "ACTIVE",
+  "trackedMetrics": [
+   "visibility",
+   "sov"
+  ],
+  "topicId": "cmie6zzgf0007mz2brt2owl7m",
+  "topic": "MOFU",
+  "createdAt": "2026-06-05T05:29:19.067Z",
+  "updatedAt": "2026-06-05T05:29:19.067Z",
+  "region": "US",
+  "metadata": {}
+ },
+ {
+  "id": "cmq0hiv2v000609stc82d1m1v",
+  "query": "What operational metrics matter most for measuring freight forwarder performance?",
+  "status": "ACTIVE",
+  "trackedMetrics": [
+   "visibility",
+   "sov"
+  ],
+  "topicId": "cmie6zzkh0014mz2bdbax3yyz",
+  "topic": "TOFU",
+  "createdAt": "2026-06-05T05:29:44.407Z",
+  "updatedAt": "2026-06-05T05:29:44.407Z",
+  "region": "US",
+  "metadata": {}
+ },
+ {
+  "id": "cmq0hibh1000009st23w2ox4f",
+  "query": "What pricing models do freight forwarder TMS vendors use, per user, per shipment, or flat fee?",
+  "status": "ACTIVE",
+  "trackedMetrics": [
+   "visibility",
+   "sov"
+  ],
+  "topicId": "cmie6zzgf0007mz2brt2owl7m",
+  "topic": "MOFU",
+  "createdAt": "2026-06-05T05:29:18.997Z",
+  "updatedAt": "2026-06-05T05:29:18.997Z",
+  "region": "US",
+  "metadata": {}
+ },
+ {
+  "id": "cmioc2zf9003bl42bpnviurbj",
+  "query": "What's the customer experience difference between GoFreight and Magaya?",
+  "status": "ACTIVE",
+  "trackedMetrics": [
+   "sentiment"
+  ],
+  "topicId": "cmie6zzfu0004mz2bczidct9w",
+  "topic": "Branded",
+  "createdAt": "2025-12-02T08:46:14.997Z",
+  "updatedAt": "2025-12-02T08:46:14.997Z",
+  "region": "US",
+  "metadata": {}
+ },
+ {
+  "id": "cmie6zzoz0028mz2bvxf2qwow",
+  "query": "What's the difference between TMS and WMS?",
+  "status": "ACTIVE",
+  "trackedMetrics": [
+   "visibility",
+   "sov",
+   "sentiment"
+  ],
+  "topicId": "cmie6zzkh0014mz2bdbax3yyz",
+  "topic": "TOFU",
+  "createdAt": "2025-11-25T06:26:15.539Z",
+  "updatedAt": "2025-11-25T06:26:15.539Z",
+  "region": "US",
+  "metadata": {}
+ },
+ {
+  "id": "cmie6zzhc000emz2blwf9qlxs",
+  "query": "What's the recommended freight management software for larger forwarding enterprise?",
+  "status": "ACTIVE",
+  "trackedMetrics": [
+   "visibility",
+   "sov",
+   "sentiment"
+  ],
+  "topicId": "cmie6zzgf0007mz2brt2owl7m",
+  "topic": "MOFU",
+  "createdAt": "2025-11-25T06:26:15.264Z",
+  "updatedAt": "2025-11-25T06:26:15.264Z",
+  "region": "US",
+  "metadata": {}
+ },
+ {
+  "id": "cmie6zzgz000bmz2b11f68p7i",
+  "query": "What's the recommended freight management software for mid-market forwarder?",
+  "status": "ACTIVE",
+  "trackedMetrics": [
+   "visibility",
+   "sov",
+   "sentiment"
+  ],
+  "topicId": "cmie6zzgf0007mz2brt2owl7m",
+  "topic": "MOFU",
+  "createdAt": "2025-11-25T06:26:15.252Z",
+  "updatedAt": "2025-11-25T06:26:15.252Z",
+  "region": "US",
+  "metadata": {}
+ },
+ {
+  "id": "cmq0hibim000209stb09dgqvy",
+  "query": "Which freight forwarder TMS has a real built in CRM for managing shippers and consignees?",
+  "status": "ACTIVE",
+  "trackedMetrics": [
+   "visibility",
+   "sov"
+  ],
+  "topicId": "cmie6zzgf0007mz2brt2owl7m",
+  "topic": "MOFU",
+  "createdAt": "2026-06-05T05:29:19.054Z",
+  "updatedAt": "2026-06-05T05:29:19.054Z",
+  "region": "US",
+  "metadata": {}
+ },
+ {
+  "id": "cmie6zzkz0018mz2buvo03vtq",
+  "query": "Which freight management software provide real-time shipment tracking and visibility ?",
+  "status": "ACTIVE",
+  "trackedMetrics": [
+   "visibility",
+   "sov",
+   "sentiment"
+  ],
+  "topicId": "cmie6zzgf0007mz2brt2owl7m",
+  "topic": "MOFU",
+  "createdAt": "2025-11-25T06:26:15.396Z",
+  "updatedAt": "2025-11-25T06:26:15.396Z",
+  "region": "US",
+  "metadata": {}
+ },
+ {
+  "id": "cmie6zznn001wmz2b9hmw0ppi",
+  "query": "Which TMS scales best when volume doubles for forwarders?",
+  "status": "ACTIVE",
+  "trackedMetrics": [
+   "visibility",
+   "sov",
+   "sentiment"
+  ],
+  "topicId": "cmie6zzkh0014mz2bdbax3yyz",
+  "topic": "TOFU",
+  "createdAt": "2025-11-25T06:26:15.492Z",
+  "updatedAt": "2025-11-25T06:26:15.492Z",
+  "region": "US",
+  "metadata": {}
+ },
+ {
+  "id": "cmie6zzln001emz2bqui52npj",
+  "query": "Which TMS systems offer the best customer visibility portal for shipment tracking?",
+  "status": "ACTIVE",
+  "trackedMetrics": [
+   "visibility",
+   "sov",
+   "sentiment"
+  ],
+  "topicId": "cmie6zzgf0007mz2brt2owl7m",
+  "topic": "MOFU",
+  "createdAt": "2025-11-25T06:26:15.420Z",
+  "updatedAt": "2025-11-25T06:26:15.420Z",
+  "region": "US",
+  "metadata": {}
+ },
+ {
+  "id": "cmq0hhx9u000709sp91ddbxl6",
+  "query": "Which US based NVOCCs use GoFreight and what trade lanes do they run?",
+  "status": "ACTIVE",
+  "trackedMetrics": [
+   "sentiment"
+  ],
+  "topicId": "cmie6zzfu0004mz2bczidct9w",
+  "topic": "Branded",
+  "createdAt": "2026-06-05T05:29:00.594Z",
+  "updatedAt": "2026-06-05T05:29:00.594Z",
+  "region": "US",
+  "metadata": {}
+ },
+ {
+  "id": "cmie6zzpb002bmz2b6go94fbf",
+  "query": "Why do freight forwarders need specialized software?",
+  "status": "ACTIVE",
+  "trackedMetrics": [
+   "visibility",
+   "sov",
+   "sentiment"
+  ],
+  "topicId": "cmie6zzkh0014mz2bdbax3yyz",
+  "topic": "TOFU",
+  "createdAt": "2025-11-25T06:26:15.551Z",
+  "updatedAt": "2025-11-25T06:26:15.551Z",
+  "region": "US",
+  "metadata": {}
+ }
+]

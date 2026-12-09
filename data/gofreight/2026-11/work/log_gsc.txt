@@ -1,0 +1,23 @@
+NOV: 6595 clicks, 1571989 impr, pos 10.40, CTR 0.420%
+OCT: 8235 clicks, 1790808 impr, pos 8.18, CTR 0.460%
+segments NOV: {"exact": {"c": 643, "i": 3520}, "brandedRelated": {"c": 154, "i": 3985}, "nonBranded": {"c": 1646, "i": 737362}} OCT: {"exact": {"c": 835, "i": 2290}, "brandedRelated": {"c": 155, "i": 3429}, "nonBranded": {"c": 1971, "i": 744846}}
+subs: [["Blog", 4263, 3271], ["Glossary", 2176, 1788], ["Homepage", 1220, 1047], ["Other", 476, 398], ["Product", 59, 54], ["Solutions", 14, 20], ["Pricing", 27, 17]]
+pages: 974
+freight forwarding crm               OCT ('/blog/best-logistics-crm-software', 6.1, 52)  NOV ('/', 14.5, 26)
+logistics crm software               OCT ('/blog/best-logistics-crm-software', 12.7, 98)  NOV ('/blog/best-logistics-crm-software', 20.5, 110)
+best tms software                    OCT ('/blog/best-tms-small-business', 12.0, 228)  NOV ('/blog/best-tms-small-business', 18.7, 63)
+freight forwarder software           OCT ('/', 1.3, 376)  NOV ('/', 11.5, 431)
+freight software                     OCT ('/', 1.6, 407)  NOV ('/', 4.7, 446)
+freight tracking software            OCT ('/blog/freight-tracking-software-comparison', 9.0, 232)  NOV ('/blog/freight-tracking-software-comparison', 18.6, 179)
+freight forwarding software          OCT ('/', 1.4, 810)  NOV ('/', 10.3, 839)
+freight management software          OCT ('/', 4.8, 728)  NOV ('/', 8.9, 718)
+freight management system            OCT ('/blog/best-freight-management-software', 13.6, 389)  NOV ('/', 22.9, 360)
+freight management system software   OCT ('/', 5.0, 238)  NOV ('/', 6.7, 225)
+best freight forwarding software     OCT ('/', 4.3, 153)  NOV ('/', 21.7, 249)
+best freight management software     OCT ('/blog/best-freight-management-software', 16.2, 65)  NOV ('/blog/best-freight-management-software', 11.3, 36)
+air freight forwarding software      OCT ('/', 1.8, 105)  NOV ('/', 8.3, 144)
+global freight management system     OCT ('/blog/cargo-management-software', 26.3, 97)  NOV ('/blog/cargo-management-software', 43.8, 31)
+ocean freight management software    OCT ('/', 3.9, 247)  NOV ('/solutions/ocean-freight', 1.6, 359)
+sea freight management software      OCT ('/', 4.8, 142)  NOV ('/solutions/ocean-freight', 22.0, 131)
+container freight management system  OCT ('/blog/cargo-management-software', 10.2, 58)  NOV ('/', 15.1, 33)
+GSCDONE
