@@ -411,7 +411,7 @@ function designDoc(p, mob) {
   const CIACTS = c => !(EV2P.has(_pg) && _pg === "/cultural-immersion/") ? "" : c === "Suzhou" ? `<div class="acts">${SZACTS.map(u => `<div><div class="ph" style="background-image:${bg(u)}"></div></div>`).join("")}</div>` : acts();
   const acts = () => `<div class="acts">${[0, 1, 2, 3].map(() => `<div><div class="ph" style="background-image:${bg(img())}"></div>${EV2P.has(_pg) ? "" : "<span>Activity photo</span>"}</div>`).join("")}</div>`;
   const header = onHero => `<header class="hd ${onHero ? "over" : "solid"}">
-    <div class="util"><span>Home</span><span>Search</span><span>Book a Tour</span><span>FAQs</span><span>Parenting</span><span class="mk">SG · UK · HK</span></div>
+    <div class="util"><span class="mk"><a data-nav="/">SG</a> · <a data-nav="/uk/">UK</a> · <a data-nav="/hk/">HK</a></span></div>
     <div class="bar"><img class="logo" src="${DATA.img.logo}" alt="EtonHouse China Immersion"><img class="ehlogo" src="https://www.etonhouse.edu.sg/wp-content/themes/etonhouse-theme/dist/images/logo-white_6e20a8d2.png" alt="EtonHouse">
       <nav class="mn">${FOOT.slice(0, 3).map(([h, links]) => `<div class="dd"><a data-dd>${h} ▾</a><div class="ddm">${links.filter(([, u]) => u && byPath[u]).map(([t, u]) => `<a data-nav="${u}">${esc(t)}</a>`).join("")}</div></div>`).join("")}<a data-nav="/guides/">Guides</a></nav>
       <a class="wa" data-wa>WhatsApp</a><a class="btn" ${enqAttr}>Enquire</a><span class="burger" data-menu>☰</span></div><div class="mmenu">${FOOT.slice(0, 4).map(([h, links]) => `<b>${h}</b>${links.filter(([, u]) => u && byPath[u]).map(([t, u]) => `<a data-nav="${u}">${esc(t)}</a>`).join("")}`).join("")}<a data-nav="/guides/">Guides</a></div>${navIdx >= 0 ? `<span class="n" data-sel="${navIdx}">${navIdx + 1}</span>` : ""}</header>`;
@@ -632,7 +632,7 @@ function designDoc(p, mob) {
   .wa{display:inline-block;background:#25D366;color:#fff;font-weight:600;font-size:14px;padding:10px 16px;border-radius:3px;text-decoration:none}.wa.big{padding:13px 22px;margin-top:14px}
   .hd{width:100%;z-index:5}.hd.over{position:absolute;top:0;left:0;color:#fff}.hd.solid{position:relative;background:#fff;border-bottom:1px solid #eee;color:#181512}.hd>.n{top:auto;bottom:10px;left:10px}
   .g2.one{grid-template-columns:minmax(0,520px);justify-content:center}.sec.red{background:#DC2826;color:#fff;text-align:center}.sec.red h2,.sec.red .lead{color:#fff}.btn.white{background:#fff;color:#DC2826}.stnote{position:relative;background:#F2F2F2;color:#757575;font-size:13px;text-align:center;padding:14px 50px}
-  .util{display:flex;gap:22px;justify-content:flex-end;font-size:13px;padding:10px 80px 0;opacity:.95}.util .mk{font-weight:700}
+  .util{display:flex;gap:22px;justify-content:flex-end;font-size:13px;padding:10px 80px 0;opacity:.95}.util .mk{font-weight:700}.util .mk a{color:inherit;cursor:pointer;text-decoration:none}.util .mk a:hover{text-decoration:underline}
   .bar{display:flex;align-items:center;gap:20px;padding:6px 60px 0}.logo{width:110px;height:110px;border-radius:50%;background:#fff;object-fit:contain}
   .mn{display:flex;gap:26px;margin-left:auto;font-weight:700;font-size:16px;text-shadow:0 1px 3px rgba(0,0,0,.35)}.hd.solid .mn{text-shadow:none}.burger{display:none;font-size:26px}
   .hero{position:relative;min-height:640px;background-size:cover;background-position:center;display:flex;align-items:flex-end;justify-content:center}.hero.small{min-height:420px}
