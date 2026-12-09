@@ -62,7 +62,8 @@ week_labels_js='['+','.join(f'"{x}"' for x in fr['week_labels'])+']'
 
 # ---- optional: GSC generative AI features section (needs Eki's two GSC UI exports) ----
 exec(open(W+'title_test_section_nov.py').read())
-tt_tw_p=_pc(_twt['impr_day_before'],_twt['impr_day_after']); tt_newq=_ta['new_queries']
+tt_us_same=_pc(_tu['same_impr_day_before'],_tu['same_impr_day_after'])
+exec(open(W+'scraper_note_nov.py').read())
 genai_html=''; genai_js=''; genai_hook=''; genai_src=''
 if os.path.exists(W+'gsc_genai_nov.json'):
     exec(open(W+'genai_section_nov.py').read())

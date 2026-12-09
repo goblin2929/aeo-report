@@ -62,7 +62,8 @@ week_labels_js='['+','.join(f'"{x}"' for x in fr['week_labels'])+']'
 
 # ---- optional: GSC generative AI features section (needs Eki's two GSC UI exports) ----
 exec(open(W+'title_test_section_nov.py').read())
-tt_tw_p=_pc(_twt['impr_day_before'],_twt['impr_day_after']); tt_newq=_ta['new_queries']
+tt_us_same=_pc(_tu['same_impr_day_before'],_tu['same_impr_day_after'])
+exec(open(W+'scraper_note_nov.py').read())
 genai_html=''; genai_js=''; genai_hook=''; genai_src=''
 if os.path.exists(W+'gsc_genai_nov.json'):
     exec(open(W+'genai_section_nov.py').read())
@@ -145,7 +146,7 @@ HTML = f'''<!DOCTYPE html>
   </header>
 
   <div class="hook">
-    <strong>Headline:</strong> November clicks fell <strong>{d_tot_p:+.1f}% to {f(CL_J)}</strong>, and the cause is <strong>Google's November 2026 core update</strong> (rolled out 10 to 24 November). Before the update November was running ahead of October: <strong>{r_pre:.0f} clicks a day from 1 to 9 November</strong> against {r_oct:.0f} a day in October. During the rollout clicks fell to <strong>{r_mid:.0f} a day</strong>, and to {r_end:.0f} a day in the last week of the month, which was also the US Thanksgiving week. The loss sits in <strong>shipper education pages</strong> (Incoterms, customs and shipping basics), where Google now favours carriers such as DHL and FedEx, reference sites, and the rule owners (ICC for Incoterms, CBP for customs) in its AI answers, and in the <strong>US market ({us_p:+.1f}%)</strong>. Pages written for forwarders and the product and solution pages held up best. AI traffic moved the other way: <strong>AI referred sessions rose {ais_p:+.1f}% to {f(AIS_J)}, the highest month of 2026</strong>, with ChatGPT at {f(cg_nov)} sessions, its best month, and the pricing page now a ChatGPT landing page ({f(pr_n)} to {f(pr_j)} sessions). {vis_hook} {genai_hook}All 30 November items are live, and a 20 page title test started on 30 November: in its first six days impressions for the new title wording rose {tt_tw_p:.0f}% and the 20 pages appeared for {f(tt_newq)} new queries.
+    <strong>Headline:</strong> November clicks fell <strong>{d_tot_p:+.1f}% to {f(CL_J)}</strong>, and the cause is <strong>Google's November 2026 core update</strong> (rolled out 10 to 24 November). Before the update November was running ahead of October: <strong>{r_pre:.0f} clicks a day from 1 to 9 November</strong> against {r_oct:.0f} a day in October. During the rollout clicks fell to <strong>{r_mid:.0f} a day</strong>, and to {r_end:.0f} a day in the last week of the month, which was also the US Thanksgiving week. The loss sits in <strong>shipper education pages</strong> (Incoterms, customs and shipping basics), where Google now favours carriers such as DHL and FedEx, reference sites, and the rule owners (ICC for Incoterms, CBP for customs) in its AI answers, and in the <strong>US market ({us_p:+.1f}%)</strong>. Pages written for forwarders and the product and solution pages held up best. AI traffic moved the other way: <strong>AI referred sessions rose {ais_p:+.1f}% to {f(AIS_J)}, the highest month of 2026</strong>, with ChatGPT at {f(cg_nov)} sessions, its best month, and the pricing page now a ChatGPT landing page ({f(pr_n)} to {f(pr_j)} sessions). {vis_hook} {genai_hook}All 30 November items are live, and a 20 page title test started on 30 November: in its first six days the 20 pages kept their US impressions on existing queries ({tt_us_same:+.0f}%). A Search Console anomaly raised across the SEO community adds extra impressions outside the US from late November; we flag it below and read rankings on US data.
   </div>
 
   <div class="kpi-row">
@@ -255,6 +256,7 @@ HTML = f'''<!DOCTYPE html>
       </div>
     </div>
   </section>
+{note_html}
 {tt_html}
 {genai_html}
   <section>

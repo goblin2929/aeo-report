@@ -30,9 +30,22 @@ tt_ip=_row('20 test pages, all countries',_ta)+'\n'+_row('20 test pages, US',_tu
 _tw=_IP['title_words_pages']; _twt=_IP['title_words_total']
 def _twp(path): return _tw['https://gofreight.com'+path]
 _fca=_twp('/blog/education/buyer-pays-freight-costs-unraveling-fca-incoterms'); _fsp=_twp('/glossary/fob-shipping-point-vs-fob-destination'); _cfr=_twp('/glossary/understanding-cost-and-freight-cfr.html'); _fob=_twp('/blog/industry-insights/mastering-fob-in-shipping-a-complete-guide.html'); _box=_twp('/blog/education/shipping-container-dimensions-everything-you-need-to-know.html')
+import re as _re2
+_PL={x['url']:x for x in json.load(open('/Users/ekiriandra/seo-projects/novastacks/clients/gofreight/output/reports/2026-11-30_core-update-post-rollout/data/title_test_plan.json'))}
+_ST=set('a an and the of in to for vs with your how what is are does do it its explained guide meaning gofreight 2026 by on at from'.split())
+_tk=lambda t:set(w for w in _re2.findall(r'[a-z0-9]+',t.lower()) if w not in _ST and len(w)>1)
+def _twus(u):
+    ad=_tk(_PL[u]['new_title'])-_tk(_PL[u]['current_title']); Q=_TX['queries'][u]['usa']
+    h=lambda q:any(_re2.search(r'\b'+_re2.escape(w)+r'\b',q) for w in ad)
+    b=[(v['p'],v['i']) for q,v in Q['before'].items() if h(q)]; a=[(v['p'],v['i']) for q,v in Q['after'].items() if h(q)]
+    wp=lambda L:sum(p*i for p,i in L)/sum(i for _,i in L) if L else 0
+    return sum(i for _,i in b)/14, sum(i for _,i in a)/6, wp(b), wp(a)
+_usw=[_twus(u) for u in _TX['test'] if _tk(_PL[u]['new_title'])-_tk(_PL[u]['current_title'])]
+_usw_b=sum(x[0] for x in _usw); _usw_a=sum(x[1] for x in _usw)
+_fspu=_twus('https://gofreight.com/glossary/fob-shipping-point-vs-fob-destination')
 tt_html=f"""
   <section>
-    <h2>Title Test (20 pages, live 30 November): Impressions Are Moving First</h2>
+    <h2>Title Test (20 pages, live 30 November): Early Read</h2>
     <p class="note" style="margin-bottom:8px;">On 30 November we changed the titles, headings and openings of 20 pages hit by the core update (10 blog posts, 10 glossary pages) to the wording searchers use, and fixed facts and FAQ markup on the same pages. Search Console data is available up to 6 December, so this early read covers the first six full days after the change (1 to 6 December) against 16 to 29 November. The full read runs from 8 December to 4 January, while Google recrawls the pages and settles the new titles.</p>
     <table class="t"><thead>
       <tr><th>Test pages</th><th class="num">Queries in both periods</th><th class="num">Impr/day · 16 to 29 Nov</th><th class="num">Impr/day · 1 to 6 Dec</th><th class="num">Δ</th><th class="num">Avg position, same queries</th><th class="num">New queries in Dec</th><th class="num">New queries impr/day</th><th class="num">New queries avg position</th></tr>
@@ -41,11 +54,11 @@ tt_html=f"""
     </tbody></table>
     <p class="note">Queries Search Console lists for each page (anonymised queries are not included), per day so the 14 day and 6 day windows compare. Position is weighted by impressions; a higher number = lower on the page.</p>
     <div style="margin-top:10px;">
-      <div class="takeaway-box win" style="margin-top:0;"><b>Traction: more impressions, and Google picks up the new title wording.</b>
+      <div class="takeaway-box win" style="margin-top:0;"><b>Early signal: existing US impressions held and one page is climbing on its new wording.</b>
         <ul>
-          <li><b>Queries that use the new title wording grew from {f(_twt['impr_day_before'])} to {f(_twt['impr_day_after'])} impressions a day ({_pc(_twt['impr_day_before'],_twt['impr_day_after']):+.0f}%).</b> FCA queries with “2020” {_fca['impr_day_before']:.0f} to {_fca['impr_day_after']:.0f} a day, position {_fca['pos_before']:.1f} → {_fca['pos_after']:.1f}; “who pays” and “risk” queries on FOB shipping point vs destination {_fsp['impr_day_before']:.0f} to {_fsp['impr_day_after']:.0f} a day, position {_fsp['pos_before']:.1f} → {_fsp['pos_after']:.1f}; CFR “2020” queries position {_cfr['pos_before']:.1f} → {_cfr['pos_after']:.1f}; FOB guide “free on board” and “2020” queries {_fob['impr_day_before']:.0f} to {_fob['impr_day_after']:.0f} a day.</li>
-          <li><b>New reach:</b> Google started showing the 20 pages for {f(_ta['new_queries'])} queries they did not appear for before, {f(_ta['new_impr_day'])} impressions a day.</li>
-          <li><b>Existing queries held:</b> impressions on the queries the pages already had grew {_pc(_ta['same_impr_day_before'],_ta['same_impr_day_after']):+.0f}% ({_pc(_tu['same_impr_day_before'],_tu['same_impr_day_after']):+.0f}% in the US). {_n_iup} of the 20 pages gained impressions.</li>
+          <li><b>US impressions on the queries the pages already had grew {_pc(_tu['same_impr_day_before'],_tu['same_impr_day_after']):+.0f}%</b> ({_pc(_ta['same_impr_day_before'],_ta['same_impr_day_after']):+.0f}% all countries). The US is not affected by the late November Search Console anomaly described above, so this is the cleanest read.</li>
+          <li><b>The clearest page so far:</b> on <a href="https://gofreight.com/glossary/fob-shipping-point-vs-fob-destination" target="_blank">FOB shipping point vs FOB destination</a>, US searches with the new title wording (“who pays”, “risk”) went from {_fspu[0]:.1f} to {_fspu[1]:.1f} impressions a day and from position {_fspu[2]:.1f} to {_fspu[3]:.1f}.</li>
+          <li><b>Read with care:</b> across all countries, queries with the new title wording grew from {f(_twt['impr_day_before'])} to {f(_twt['impr_day_after'])} impressions a day and the pages appeared for {f(_ta['new_queries'])} new queries (around position {_ta['new_pos']:.0f}), but in the US the title wording queries moved only {_usw_b:.0f} to {_usw_a:.0f} a day. Much of the extra reach outside the US matches the anomaly pattern (deep positions, almost no clicks), so we do not count it as a result of the titles yet.</li>
         </ul>
       </div>
     </div>
@@ -55,6 +68,6 @@ tt_html=f"""
     </thead><tbody>
       {tt_pages}
     </tbody></table>
-    <p class="note">Sorted by change in impressions. Small pages move a lot on a few searches; the full read after 4 January uses 28 days.</p>
+    <p class="note">Sorted by change in impressions. All countries, so the after period includes the late November anomaly outside the US. Small pages move a lot on a few searches; the full read after 4 January uses 28 days and US data.</p>
   </section>
 """
