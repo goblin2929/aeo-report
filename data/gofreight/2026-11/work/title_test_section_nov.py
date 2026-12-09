@@ -15,7 +15,7 @@ def _sp(u):
 _pr=[]
 for r in _TT['pages']:
     b,a=r['all_before14'],r['all_after']; di=_pc(b['i'],a['i']); d=a['c']-b['c']
-    _pr.append((di,d,f'<tr><td><a href="{r["url"]}" target="_blank">{_sp(r["url"])}</a></td><td>{r["new_title"].replace(" | GoFreight","")}</td><td class="num">{f(b["i"])}</td><td class="num">{f(a["i"])}</td><td class="num {dcls(di)}">{di:+.0f}%</td><td class="num">{b["c"]:.1f} → {a["c"]:.1f}</td><td class="num">{(b["p"] or 0):.1f} → {(a["p"] or 0):.1f}</td></tr>'))
+    _pr.append((di,d,f'<tr><td><a href="{r["url"]}" target="_blank">{_sp(r["url"])}</a></td><td>{r["new_title"].replace(" | GoFreight","")}</td><td class="num">{f(b["i"])}</td><td class="num">{f(a["i"])}</td><td class="num {dcls(di)}">{di:+.0f}%</td></tr>'))
 tt_pages='\n'.join(x[2] for x in sorted(_pr,key=lambda x:-x[0]))
 _n_iup=sum(1 for di,_,_ in _pr if di>0); _n_up=sum(1 for _,d,_ in _pr if d>0.05); _n_dn=sum(1 for _,d,_ in _pr if d<-0.05)
 _q11=_TX['queries']['https://gofreight.com/glossary/what-is-incoterms']['usa']
@@ -51,7 +51,7 @@ tt_html=f"""
     </div>
     <h3 style="margin-top:14px;font-size:12.5px;">The 20 test pages: impressions per day, 16 to 29 Nov vs 1 to 6 Dec (all countries)</h3>
     <table class="t"><thead>
-      <tr><th>Page</th><th>New title</th><th class="num">Impr/day before</th><th class="num">Impr/day after</th><th class="num">Δ</th><th class="num">Clicks/day</th><th class="num">Avg position</th></tr>
+      <tr><th>Page</th><th>New title</th><th class="num">Impr/day before</th><th class="num">Impr/day after</th><th class="num">Δ</th></tr>
     </thead><tbody>
       {tt_pages}
     </tbody></table>
