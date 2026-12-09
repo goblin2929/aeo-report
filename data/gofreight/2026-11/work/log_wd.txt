@@ -1,0 +1,25 @@
+39 queries, 28 non-brand
+  2026-09-01: 3713
+  2026-10-01: 4689
+  2026-11-01: 4642
+monthly vis: {'2026-09': 33.8, '2026-10': 37.7, '2026-11': 41.1}
+totals: {"jul_total_cit": 10602, "jun_total_cit": 10165, "jul_pages": 258, "jun_pages": 276, "jul_total_cit_primary": 10424, "jun_total_cit_primary": 9883, "jul_pages_primary": 245, "jun_pages_primary": 255}
+mentions: {'2026-09': 1939, '2026-10': 2586, '2026-11': 2673} sov: {'2026-09': 13.9, '2026-10': 16.0, '2026-11': 20.0}
+top15:
+  nov  736 oct  618 Blog      https://gofreight.com/blog/best-freight-management-software
+  nov  586 oct  655 Blog      https://gofreight.com/blog/best-tms-software
+  nov  546 oct  550 Blog      https://gofreight.com/blog/gofreight-platform-overview
+  nov  334 oct  336 Blog      https://gofreight.com/blog/gofreight-reviews-testimonials
+  nov  330 oct  287 Product   https://gofreight.com/product/integrations
+  nov  321 oct  262 Blog      https://gofreight.com/blog/solution/blog-customer-portal.html
+  nov  302 oct  205 Blog      https://gofreight.com/blog/freight-forwarder-tech-stack
+  nov  265 oct  275 Blog      https://gofreight.com/blog/nvocc-software-top-solutions
+  nov  240 oct  149 Product   https://gofreight.com/product/freight-billing-accounting
+  nov  225 oct  257 Blog      https://gofreight.com/blog/gofreight-vs-magaya
+  nov  216 oct  314 Blog      https://gofreight.com/blog/cargowise-vs-gofreight
+  nov  204 oct  111 Blog      https://gofreight.com/blog/freight-management-software-api-capabilities
+  nov  181 oct  268 Blog      https://gofreight.com/blog/cargowise-alternative
+  nov  177 oct  155 Blog      https://gofreight.com/blog/tms-software-guide
+  nov  174 oct  152 Blog      https://gofreight.com/blog/freight-tracking-software-comparison
+WROTE wd_nov.json
+EXIT 0
