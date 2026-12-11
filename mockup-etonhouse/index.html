@@ -562,8 +562,9 @@ function designDoc(p, mob) {
           body = `${h2}${lead}<div class="g3">${C.items.map(([who, q]) => `<div class="edu">${PRIN[who.split(",")[0]] ? `<div class="eph" style="background:url(${PRIN[who.split(",")[0]]}) center top/cover;font-size:0"></div>` : `<div class="eph">Photo</div>`}<b>${esc(who)}</b>${/^\[EtonHouse to share|to be supplied by EtonHouse\]$/.test(q) ? esc(q) : `<p>“${esc(q.replace(/^"|"$/g, ""))}”</p>`}</div>`).join("")}</div>`; break;
         }
         if (/stor|testimonial|voices/i.test(s.name)) {
-          const qn = C && C.items.length ? C.items.length : 3, who = /educator/i.test(s.name) ? "Educator name, role, school" : "Parent name, child's age, city";
-          body = `${h2}${lead}<div class="${qn === 1 ? "g2 one" : qn === 2 ? "g2" : "g3"}">${Array.from({length: qn}, (_, k) => C && C.items[k] ? `<div class="quote${tph(C.items[k][0]) ? " qp" : ""}">${tph(C.items[k][0])}<span>“</span><p>${ci(k, "")}</p><b>${esc(C.items[k][0])}</b></div>` : `<div class="quote"><span>“</span><i></i><i></i><i></i><b>${who}</b></div>`).join("")}</div>`; break;
+          const qx0 = C && C.items.length ? C.items.map((x, i) => i).filter(i => tph(C.items[i][0])) : null, qx = qx0 && qx0.length ? qx0 : null;
+          const qn = qx ? qx.length : C && C.items.length ? C.items.length : 3, who = /educator/i.test(s.name) ? "Educator name, role, school" : "Parent name, child's age, city";
+          body = `${h2}${lead}<div class="${qn === 1 ? "g2 one" : qn === 2 ? "g2" : "g3"}">${Array.from({length: qn}, (_, j) => { const k = qx ? qx[j] : j; return C && C.items[k] ? `<div class="quote${tph(C.items[k][0]) ? " qp" : ""}">${tph(C.items[k][0])}<span>“</span><p>${ci(k, "")}</p><b>${esc(C.items[k][0])}</b></div>` : `<div class="quote"><span>“</span><i></i><i></i><i></i><b>${who}</b></div>`; }).join("")}</div>`; break;
         }
         if (/^Our schools in /.test(s.name)) H.t = ["Campus name", "Campus name", "Campus name"];
         const tl = (C && C.items.length ? C.items.map(x => x[0]) : null) || H.t || labels(s.what, 3) || [1, 2, 3].map(k => (/destination|cit|stor|guide|workshop|school|educator|parent|choose|hotel|stay/i.test(s.name) ? "Item " : "Point ") + k);
