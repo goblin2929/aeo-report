@@ -563,7 +563,7 @@ function designDoc(p, mob) {
           const cities = (named.length > 3 ? named : ["Beijing", "Chengdu", "Suzhou"]).map((c, k) => { const l = "/destinations/" + c.toLowerCase() + "/"; return [c, (I[c.toLowerCase()] || [])[0] || I.generic[k % I.generic.length], l]; });
           const cityLine = c => { const m = C && C.items.find(x => x[0] === c); return m ? kvl(esc(m[1])) : "One line about this city."; };
           const cityP = c => { const m = C && C.items.find(x => x[0] === c); return m ? m[1].split(" | ").map(x => `<p>${esc(x)}</p>`).join("") : "<p>One line about this city.</p>"; }, hm = ["/", "/uk/", "/hk/"].includes(p.path);
-          body = `${h2}${lead}<div class="g3">${cities.map(([c, u, l]) => `<div class="card"><div class="ph" style="background-image:${bg(u)}"></div><h3>${p.path === "/" ? `<a class="cityln" data-nav="${l}">${c}</a>` : c}</h3>${k3 ? cityP(c) : `<p>${cityLine(c)}</p>`}${k3 || hm ? "" : btn(C && C.cta || "Discover more", l)}</div>`).join("")}</div>${hm && lk ? `<div class="c">${btn(C && C.cta || "Discover more", lk)}</div>` : ""}`; break;
+          body = `${h2}${lead}<div class="g3">${cities.map(([c, u, l]) => `<div class="card"><div class="ph" style="background-image:${bg(u)}"></div><h3>${hm ? `<a class="cityln" data-nav="${l}">${c}</a>` : c}</h3>${k3 ? cityP(c) : `<p>${cityLine(c)}</p>`}${k3 || hm ? "" : btn(C && C.cta || "Discover more", l)}</div>`).join("")}</div>${hm && lk ? `<div class="c">${btn(C && C.cta || "Discover more", lk)}</div>` : ""}`; break;
         }
         // Ages hub (Eki, 12 Nov 2026): the age table and the age cards merged into one card per age group.
         // Each card: photo, age, the programme we recommend, each programme's status, the class, one line, link.
