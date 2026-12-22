@@ -264,8 +264,9 @@ const TIMETABLE = /timetable|at a glance|sample week|school day looks|^the week:
 const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
 const R5 = x => [x, x, x, x, x];
 const GRID_PM = {note: "Subject to change and varies by school. Topics are for illustration purposes only.", rows: [
-  ["8:00", "9:00 am", ["Orientation", "Morning Welcome", "Morning Welcome", "Morning Welcome", "Morning Welcome"], {only: ["suzhou", "harbin"]}],
-  ["8:30", "9:00 am", ["Orientation", "Morning Welcome", "Morning Welcome", "Morning Welcome", "Morning Welcome"], {not: ["suzhou", "harbin"]}],
+  ["7:30", "9:00 am", ["Welcome and Orientation", "Morning Welcome", "Morning Welcome", "Morning Welcome", "Morning Welcome"], {only: ["beijing", "harbin"]}],
+  ["8:00", "9:00 am", ["Welcome and Orientation", "Morning Welcome", "Morning Welcome", "Morning Welcome", "Morning Welcome"], {only: ["suzhou", "kunming", "nanjing"]}],
+  ["8:30", "9:00 am", ["Welcome and Orientation", "Morning Welcome", "Morning Welcome", "Morning Welcome", "Morning Welcome"], {only: "chengdu"}],
   ["9:00", "10:00 am", ["Outdoor Play", "Outdoor Play", "Physical Education", "Outdoor Play", "Outdoor Play"]],
   ["10:00", "10:20 am", "*Morning Snack"],
   ["10:20", "10:50 am", ["Mandarin Literacy: Exploring Chinese Fables", "Mandarin Literacy: Folk tales", "Music", "Mandarin Literacy: Character Recognition and Writing", "Mandarin Literacy: Chinese Idioms"]],
@@ -276,13 +277,20 @@ const GRID_PM = {note: "Subject to change and varies by school. Topics are for i
   ["2:00", "2:20 pm", "*Afternoon Snack"],
   ["2:20", "3:10 pm", R5("Outdoor Play")],
   ["3:10", "3:30 pm", ["Sensory & Art Exploration: Traditional Chinese crafts", "Sensory & Art Exploration: Baking", "Sensory & Art Exploration: Chinese Ink Painting", "Sensory & Art Exploration: Creating with Clay", "Sensory & Art Exploration: Printmaking"]],
-  ["3:30", "4:00 pm", ["Free exploration and play", "Free exploration and play", "Free exploration and play", "Free exploration and play", "A little closing celebration and farewell"], {not: "chengdu"}],
-  ["4:00 pm", "4:00 pm", ["End of Day", "End of Day", "End of Day", "End of Day", "^"], {not: "chengdu"}],
-  ["3:40", "4:10 pm", ["Group Inquiry", "Literacy", "Mathematics", "Literacy", "A little closing celebration and farewell"], {only: "chengdu"}],
+  ["3:30", "4:00 pm", ["Free exploration and play", "Free exploration and play", "Free exploration and play", "Free exploration and play", "Closing celebration and Farewell"], {only: ["beijing", "suzhou", "nanjing"]}],
+  ["3:30", "4:00 pm", ["Dinner", "Dinner", "Dinner", "Dinner", "Closing celebration and Farewell"], {only: "harbin"}],
+  ["3:30", "4:30 pm", ["Free exploration and play", "Free exploration and play", "Free exploration and play", "Free exploration and play", "Closing celebration and Farewell"], {only: "kunming"}],
+  ["4:00 pm", "4:00 pm", ["End of school day", "End of school day", "End of school day", "End of school day", "^"], {only: ["suzhou", "harbin", "nanjing"]}],
+  ["4:00", "4:30 pm", ["Dinner", "Dinner", "Dinner", "Dinner", ""], {only: "beijing"}],
+  ["4:30 pm", "4:30 pm", ["End of school day", "End of school day", "End of school day", "End of school day", ""], {only: "beijing"}],
+  ["4:30", "5:00 pm", ["Dinner", "Dinner", "Dinner", "Dinner", ""], {only: "kunming"}],
+  ["5:00 pm", "5:00 pm", ["End of school day", "End of school day", "End of school day", "End of school day", ""], {only: "kunming"}],
+  ["3:40", "4:10 pm", ["Group Inquiry", "Literacy", "Mathematics", "Literacy", "Closing celebration and Farewell"], {only: "chengdu"}],
   ["4:20", "5:00 pm", "*Dinner", {only: "chengdu"}],
-  ["5:00 pm", "5:00 pm", ["End of Day", "End of Day", "End of Day", "End of Day", ""], {only: "chengdu"}]]};
+  ["5:00 pm", "5:00 pm", ["End of school day", "End of school day", "End of school day", "End of school day", ""], {only: "chengdu"}]]};
 const GRID_CI_CHENGDU = {note: "Subject to change.", rows: [
-  ["9:00", "9:40 am", ["Welcome Ceremony", "!Wuhou Shrine", "Outdoor Experiences", "!Chengdu Panda Base", "Outdoor Experiences"]],
+  ["8:30", "9:00 am", ["Morning Welcome", "Morning Welcome", "Morning Welcome", "Morning Welcome", "Morning Welcome"]],
+  ["9:00", "9:40 am", ["Orientation", "!Wuhou Shrine", "Outdoor Experiences", "!Chengdu Panda Base", "Outdoor Experiences"]],
   ["9:40", "10:00 am", ["Outdoor Experiences", "^", "^", "^", "^"]],
   ["10:00", "10:20 am", ["Morning Snack", "^", "Morning Snack", "^", "Morning Snack"]],
   ["10:20", "11:20 am", ["Cultural Inquiry: Sichuan Opera Culture", "^", "Cultural Inquiry: Shadow Puppetry", "^", "Cultural Inquiry: Chengdu Traditional Food"]],
@@ -292,11 +300,12 @@ const GRID_CI_CHENGDU = {note: "Subject to change.", rows: [
   ["2:00", "2:30 pm", ["Afternoon Snack", "!Chengdu Museum", "Afternoon Snack", "!Chengdu Panda Base", "Afternoon Snack"]],
   ["2:30", "3:30 pm", ["Outdoor Experiences", "^", "Outdoor Experiences", "^", "Outdoor Experiences"]],
   ["3:30", "4:30 pm", ["Chinese Characters Exploration / Ink Painting", "^", "Chinese Characters Exploration / Ink Painting", "^", "Cultural Exchange Celebration"]],
-  ["4:30", "5:00 pm", ["Dinner", "", "Dinner", "", "Dinner"]],
+  ["4:30", "5:00 pm", ["Dinner", "", "Dinner", "", "End of school day"]],
+  ["5:00 pm", "5:00 pm", ["End of school day", "", "End of school day", "", ""]],
   ["8:00", "9:30 pm", ["", "", "", "", "!Sichuan Opera Performance"]]]};
 const GRID_CI_SUZHOU = {note: "Subject to change.", cut: 930, rows: [
-  ["8:00", "9:00 am", ["Orientation", "Morning Welcome", "Morning Welcome", "Morning Welcome", "Morning Welcome"]],
-  ["9:00", "9:40 am", ["Welcome Ceremony", "!Suzhou Confucius Temple and Canglang Pavilion", "Outdoor Experiences", "!Visit to Taihu Xue - Discover the story of silk and how it is made.", "Outdoor Experiences"]],
+  ["8:00", "9:00 am", ["Morning Welcome", "Morning Welcome", "Morning Welcome", "Morning Welcome", "Morning Welcome"]],
+  ["9:00", "9:40 am", ["Orientation", "!Suzhou Confucius Temple and Canglang Pavilion", "Outdoor Experiences", "!Visit to Taihu Xue - Discover the story of silk and how it is made.", "Outdoor Experiences"]],
   ["9:40", "10:00 am", ["Outdoor Experiences", "^", "^", "^", "^"]],
   ["10:00", "10:20 am", ["Morning Snack", "^", "Morning Snack", "^", "Morning Snack"]],
   ["10:20", "11:20 am", ["Cultural Inquiry: Discover the life and teachings of Confucius.", "^", "Cultural Inquiry: Suzhou Performing Arts", "^", "Cultural Inquiry: Suzhou Traditional Food"]],
@@ -310,7 +319,7 @@ const GRID_CI_SUZHOU = {note: "Subject to change.", cut: 930, rows: [
   ["4:00 pm", "4:00 pm", ["End of school day", "", "End of school day", "", ""]],
   ["7:00", "8:00 pm", ["", "", "", "", "~Parent Accompanied: Night Tour of the Humble Administrator’s Garden"]]]};
 // Cell colours by kind of activity, close to the guide's own colours.
-const TTC = [[/End of Day|End of school day|Free exploration/, "#EEEEEE"], [/Sensory/, "#DCF0CF"], [/closing celebration/, "#FBDDE0"], [/^Inquiry-Based/, "#D6EFEA"], [/Welcome|Orientation|Ceremony/, "#FFE7A3"], [/Outdoor|Physical/, "#DDF5FA"], [/Snack|Lunch|Dinner/, "#FFF6E3"], [/Nap|Dismissal/, "#EEEEEE"],
+const TTC = [[/End of Day|End of school day|Free exploration/, "#EEEEEE"], [/Sensory/, "#DCF0CF"], [/closing celebration/i, "#FBDDE0"], [/^Inquiry-Based/, "#D6EFEA"], [/Welcome|Orientation|Ceremony/, "#FFE7A3"], [/Outdoor|Physical/, "#DDF5FA"], [/Snack|Lunch|Dinner/, "#FFF6E3"], [/Nap|Dismissal/, "#EEEEEE"],
   [/Graded/, "#DCF0CF"], [/Reading|Literacy/, "#F3E7F4"], [/Inquiry|Monthly Country/, "#D6EFEA"], [/Ink|Characters/, "#EEDCC6"],
   [/Celebration|Certificates/, "#FBDDE0"], [/./, "#E5E8F4"]];
 const ttBg = t => TTC.find(([re]) => re.test(t))[1];
